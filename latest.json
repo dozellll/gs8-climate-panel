@@ -1,7 +1,7 @@
 {
-  "versionCode": 14,
-  "versionName": "1.6.0",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.6.0-release.apk",
-  "sha256": "28a4f97ea24280a06f9ee9355cb7d8ef35e37be71eaf08f3c738f6037b218a01",
-  "notes": "Встроенное обновление по Wi-Fi (проверка SHA-256, без фоновой сети)"
+  "versionCode": 15,
+  "versionName": "1.6.1",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.6.1-release.apk",
+  "sha256": "fb9e29d6b0fa77b5c802f7d5fbc189c307712318131cf3d2e56b410a136610ea",
+  "notes": "Исправлено залипание переключения обдува переднего климата на «Салон+ноги»"
 }
