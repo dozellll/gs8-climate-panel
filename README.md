@@ -1,10 +1,10 @@
-# GS8 Климат-панель v1.5
+# GS8 Климат-панель v1.5.1
 
 Компактная нативная панель управления климатом, подогревами и базовой телеметрией **прямо поверх Android Auto** для **GAC GS8 II (комплектация GL 2024)**.
 
 Больше не нужно выходить из навигатора в штатное приложение GAC, чтобы включить подогрев сидений, обогрев лобового стекла, поменять температуру или переключить поток воздуха.
 
-> **Скачать APK (v1.5, ~136 КБ, Android 9 / API 28):** [`apk/gs8-climate-bar-v1.5-release.apk`](apk/gs8-climate-bar-v1.5-release.apk)  
+> **Скачать APK (v1.5.1, ~137 КБ, Android 9 / API 28):** [`apk/gs8-climate-bar-v1.5.1-release.apk`](apk/gs8-climate-bar-v1.5.1-release.apk)  
 > **Интерактивное демо в браузере:** [`docs/demo.html`](docs/demo.html) (скачайте и откройте локально в любом браузере)
 
 ---
@@ -28,8 +28,8 @@
 - **Плавные нативные анимации (60 FPS):**
   - Работают даже при отключённой системной анимации (`ro.aosp.animation=0`), автоматически отключаются ночью.
   - Упругий отклик нажатий, живое вращение вентилятора по скорости `1..7`, плавное появление/скрытие шторки, выезд стрелок обдува, волны тепла на сиденьях и стёклах.
-- **12 живых датчиков CAN без OBD и без root:**
-  - ОЖ (`°C`), АКБ (`В`), обороты, КПП/скорость, режим езды (`ECO` / `Комфорт` / `Спорт`…), улица с точностью `0.5°`, остаток топлива (`%` и `л`), средний расход (`л/100`), общий пробег, запас хода / поездка, свет, климат и подогревы.
+- **12 живых датчиков CAN без OBD и без root (автообновление 1 раз/сек):**
+  - ОЖ (`°C`), АКБ (`В`), обороты, КПП/скорость, режим езды (`ECO` / `Комфорт` / `Спорт`…), улица с точностью `0.5°`, остаток топлива (`%` и `л`), мгновенный + средний расход (`л/100`), общий пробег, запас хода / поездка, свет, климат и подогревы.
 - **Лёгкий вес:**
   - Без AndroidX и Material, размер APK — **~132 КБ** (релизная сборка с R8-оптимизацией и цифровой подписью).
 
@@ -39,17 +39,17 @@
 
 ### Вариант 1: Через ADB (с Windows-ноутбука)
 ```powershell
-adb install -r gs8-climate-bar-v1.5-release.apk
+adb install -r gs8-climate-bar-v1.5.1-release.apk
 ```
 > **Если ранее стояла тестовая (debug) версия `v1.1–v1.3`:** из-за перехода на постоянный Release-ключ нужно один раз выполнить:
 > ```powershell
 > adb uninstall com.gs8tools.climate
-> adb install -r gs8-climate-bar-v1.5-release.apk
+> adb install -r gs8-climate-bar-v1.5.1-release.apk
 > ```
 > Дальнейшие релизы (`v1.5+`) будут обновляться поверх без удаления.
 
 ### Вариант 2: С флешки / через файловый менеджер на ГУ
-1. Скопируйте [`gs8-climate-bar-v1.5-release.apk`](apk/gs8-climate-bar-v1.5-release.apk) на флешку или скачайте прямо на ГУ.
+1. Скопируйте [`gs8-climate-bar-v1.5.1-release.apk`](apk/gs8-climate-bar-v1.5.1-release.apk) на флешку или скачайте прямо на ГУ.
 2. При необходимости удалите старую debug-версию (`v1.1–v1.3`).
 3. Установите APK обычным способом (`/system` не изменяется).
 
@@ -72,4 +72,4 @@ adb install -r gs8-climate-bar-v1.5-release.apk
 
 ## English Summary
 
-**GS8 Climate Panel v1.5** is a lightweight (~136 KB) native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units that provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, avg consumption, odometer, range) directly over **Android Auto** — zero root and zero OBD adapter required. Includes Dark, Light, and auto-dimmed Night themes, smooth 60 FPS animations immune to `ro.aosp.animation=0`, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`).
+**GS8 Climate Panel v1.5.1** is a lightweight (~137 KB) native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units that provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, instant + avg consumption, odometer, range; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Includes Dark, Light, and auto-dimmed Night themes, smooth 60 FPS animations immune to `ro.aosp.animation=0`, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`).
