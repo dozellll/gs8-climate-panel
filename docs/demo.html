@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .ov-surface {
+      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.15s ease;
+    }
+    .ov-btn {
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.22s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ov-btn:active {
+      transform: scale(0.93);
+    }
+    .seg-bar {
+      height: 3px;
+      flex: 1;
+      border-radius: 999px;
+      transition: background-color 0.18s ease;
+    }
+
+    @keyframes tap-glow {
+      0% { box-shadow: 0 0 0 0 var(--glow, rgba(56, 189, 248, 0.4)); }
+      45% { box-shadow: 0 0 12px 1px var(--glow, rgba(56, 189, 248, 0.45)); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+    }
+    .is-glow {
+      animation: tap-glow 320ms ease-out;
+    }
+    #aa-screen.is-night .is-glow {
+      animation: none;
+    }
+
+    @keyframes gs8-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .fan-spin {
+      animation-name: gs8-spin;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes sheet-in {
+      0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+      100% { opacity: var(--ov-op, 1); transform: translateY(0) scale(1); }
+    }
+    .sheet-anim-in {
+      animation: sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes sheet-out {
+      0% { opacity: var(--ov-op, 1); transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(16px) scale(0.985); }
+    }
+    .sheet-anim-out {
+      animation: sheet-out 140ms ease-in forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fab-in {
+      0% { opacity: 0; transform: scale(0.76); }
+      100% { opacity: var(--ov-op, 1); transform: scale(1); }
+    }
+    .fab-anim-in {
+      animation: fab-in 200ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes num-pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .is-pop {
+      display: inline-block;
+      animation: num-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes arrow-pop {
+      0% { opacity: 0; transform: translateX(-3px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .is-arrow-pop {
+      animation: arrow-pop 190ms ease-out;
+    }
+
+    @keyframes dot-breathe {
+      0%, 100% { opacity: 0.45; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .dot-breathe {
+      animation: dot-breathe 2.2s ease-in-out infinite;
+    }
+    #aa-screen.is-night .dot-breathe {
+      animation-name: dot-breathe-night;
+    }
+    @keyframes dot-breathe-night {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 0.85; transform: scale(1.04); }
+    }
+
+    @keyframes wave-shimmer {
+      0%, 100% { opacity: 0.55; transform: translateY(1px); }
+      50% { opacity: 1; transform: translateY(-1px); }
+    }
+    .wave-anim {
+      animation: wave-shimmer 2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .wave-anim:nth-of-type(3n+2) {
+      animation-delay: 0.3s;
+    }
+    .wave-anim:nth-of-type(3n) {
+      animation-delay: 0.6s;
+    }
+    #aa-screen.is-night .wave-anim {
+      animation: none;
+    }
+
+    /* Light Android Auto + Light Settings preview */
+    #aa-screen.is-light {
+      background-color: #e2e8f0;
+    }
+    #aa-screen.is-light #aa-rail {
+      background-color: #f8fafc;
+      border-right-color: #cbd5e1;
+    }
+    #aa-screen.is-light #aa-rail .text-\[\#e2e8f0\],
+    #aa-screen.is-light #aa-rail .text-\[\#cbd5e1\] {
+      color: #0f172a;
+    }
+    #aa-screen.is-light #aa-rail .bg-\[\#1d293b\] {
+      background-color: #e0f2fe;
+      color: #0284c7;
+    }
+    #aa-screen.is-light #aa-canvas .bg-\[\#121923\] {
+      background-color: #e8eef4;
+      border-color: #cbd5e1;
+    }
+    #aa-screen.is-light #aa-map-bg { fill: #e8eef4; }
+    #aa-screen.is-light #aa-map-river { stroke: #bae6fd; }
+    #aa-screen.is-light #aa-map-minor { stroke: #d5dde7; }
+    #aa-screen.is-light #aa-map-major { stroke: #ffffff; }
+    #aa-screen.is-light #aa-map-arrow { fill: #0284c7; }
+    #aa-screen.is-light #aa-music-card,
+    #aa-screen.is-light #aa-eta-card {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+    }
+    #aa-screen.is-light #aa-music-card .text-\[\#f1f5f9\],
+    #aa-screen.is-light #aa-music-card .text-\[\#cbd5e1\] {
+      color: #0f172a;
+    }
+    #aa-screen.is-light #aa-music-card .text-\[\#94a3b8\],
+    #aa-screen.is-light #aa-eta-card .text-\[\#94a3b8\] {
+      color: #64748b;
+    }
+    #aa-screen.is-light #aa-music-card .bg-white\/10 {
+      background-color: #e2e8f0;
+    }
+    #aa-screen.is-light #aa-speed-limit {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-color: #ef4444;
+    }
+    #aa-screen.is-light #view-probe {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    #aa-screen.is-light #view-probe .bg-\[\#131922\] {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+    }
+    #aa-screen.is-light #view-probe .bg-\[\#0D131D\] {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    #aa-screen.is-light #view-probe .bg-\[\#090D14\] {
+      background-color: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    #aa-screen.is-light #view-probe .bg-\[\#1F2937\] {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+    #aa-screen.is-light #view-probe .border-\[\#263242\],
+    #aa-screen.is-light #view-probe .border-\[\#223044\] {
+      border-color: #e2e8f0;
+    }
+    #aa-screen.is-light #view-probe .text-\[\#F1F5F9\],
+    #aa-screen.is-light #view-probe .text-\[\#E2E8F0\],
+    #aa-screen.is-light #view-probe .text-\[\#CBD5E1\] {
+      color: #0f172a;
+    }
+    #aa-screen.is-light #view-probe .text-\[\#94A3B8\],
+    #aa-screen.is-light #view-probe .text-\[\#64748B\] {
+      color: #64748b;
+    }
+    #aa-screen.is-light #view-probe .text-\[\#38BDF8\] {
+      color: #0284c7;
+    }
+    #aa-screen.is-light #view-probe .text-\[\#34D399\] {
+      color: #059669;
+    }
+    #aa-screen.is-light #view-probe .text-\[\#F59E0B\] {
+      color: #d97706;
+    }
+  </style>
+  <style id="standalone-theme">
+    :root {
+      --foreground: #e5e7eb;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --card: #0f1623;
+      --border: #1e293b;
+    }
+    html, body {
+      background: #070a10;
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="bg-[#070a10] text-slate-200 text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Single compact control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Режим панели">
+        <button type="button" id="m-sheet" class="px-2.5 py-1 rounded border border-[var(--border)] font-medium transition-colors cursor-pointer">Шторка</button>
+        <button type="button" id="m-pill" class="px-2.5 py-1 rounded border border-[var(--border)] font-medium transition-colors cursor-pointer">Иконка в углу</button>
+        <button type="button" id="m-probe" class="px-2.5 py-1 rounded border border-[var(--border)] font-medium transition-colors cursor-pointer">Настройки и датчики</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1" role="group" aria-label="Тема">
+          <button type="button" id="t-light" class="px-2.5 py-1 rounded border border-[var(--border)] font-medium transition-colors cursor-pointer">Светлая</button>
+          <button type="button" id="t-day" class="px-2.5 py-1 rounded border border-[var(--border)] font-medium transition-colors cursor-pointer">Тёмная</button>
+          <button type="button" id="t-night" class="px-2.5 py-1 rounded border border-[var(--border)] font-medium transition-colors cursor-pointer">Ночь</button>
+        </div>
+        <label class="flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
+          <span>Яркость</span>
+          <input id="alpha-slider" type="range" min="15" max="100" value="95" class="w-20 accent-[var(--primary)] cursor-pointer" />
+          <span id="alpha-val" class="font-mono tabular-nums text-[var(--foreground)] w-8 text-right">95%</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Simulated 16:9 GAC GS8 II Screen (1280x720 scaled) -->
+    <div class="w-full max-w-[780px] mx-auto rounded-xl border border-[var(--card-border)] bg-[#07090d] p-1.5 shadow-lg overflow-hidden">
+      <div id="aa-screen" class="relative w-full aspect-[16/9] rounded-lg overflow-hidden bg-[#0c1118] flex select-none">
+
+        <!-- ============ ANDROID AUTO LAYER ============ -->
+        <div id="aa-layer" class="flex flex-1 min-w-0">
+          <!-- Left Android Auto rail -->
+          <aside id="aa-rail" class="relative z-10 w-[52px] sm:w-[58px] shrink-0 bg-[#0b0e14] border-r border-white/5 flex flex-col items-center justify-between pt-2.5 pb-2.5 transition-all duration-200">
+            <div class="flex flex-col items-center gap-0.5 text-[#e2e8f0]">
+              <span class="text-xs font-semibold tabular-nums leading-none">23:36</span>
+              <span class="text-[10px] text-[#64748b] leading-none">5G • ●</span>
+            </div>
+            <div class="flex flex-col items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-[#1d293b] flex items-center justify-center text-[#38bdf8]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+              </div>
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[#94a3b8]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[#94a3b8]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-2 text-[#cbd5e1]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </div>
+          </aside>
+
+          <!-- Android Auto Split Canvas -->
+          <div id="aa-canvas" class="relative flex-1 min-w-0 p-2 grid grid-cols-12 gap-2 transition-opacity duration-200">
+            <div class="col-span-8 relative rounded-xl overflow-hidden bg-[#121923] border border-white/5">
+              <svg viewBox="0 0 460 320" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect id="aa-map-bg" width="460" height="320" fill="#131b26"/>
+                <path id="aa-map-river" d="M-20 265 Q120 215 240 250 T490 200" fill="none" stroke="#182b3f" stroke-width="34"/>
+                <g id="aa-map-minor" stroke="#1e293b" stroke-width="3" fill="none">
+                  <path d="M0 70 L460 50"/><path d="M0 140 L460 120"/><path d="M0 205 L460 190"/>
+                  <path d="M85 0 L65 320"/><path d="M185 0 L175 320"/><path d="M300 0 L320 320"/><path d="M405 0 L420 320"/>
+                </g>
+                <g id="aa-map-major" stroke="#263449" stroke-width="7" fill="none">
+                  <path d="M-10 175 L470 110"/><path d="M225 -10 L255 330"/>
+                </g>
+                <path d="M178 320 L195 190 L248 135 L335 122 L380 42" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+                <path d="M178 320 L195 190 L248 135 L335 122 L380 42" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="195" cy="190" r="10" fill="#0ea5e9" opacity="0.28"/>
+                <polygon id="aa-map-arrow" points="195,180 202,196 195,193 188,196" fill="#f8fafc"/>
+                <circle cx="380" cy="42" r="5" fill="#f59e0b"/>
+              </svg>
+              <div class="absolute top-2.5 left-2.5 right-14 flex items-center gap-2 rounded-lg bg-[#0d4a44]/95 border border-teal-400/20 px-2.5 py-1.5 text-[#f1f5f9]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+                <div class="min-w-0 leading-tight">
+                  <div class="text-xs font-bold tabular-nums">350 м</div>
+                  <div class="text-xs text-teal-100/80 truncate">Кутузовский пр-т</div>
+                </div>
+              </div>
+              <div id="aa-speed-limit" class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-[#111827]/95 border-2 border-red-400/70 flex items-center justify-center text-xs font-bold text-[#f1f5f9] tabular-nums">60</div>
+            </div>
+
+            <div class="col-span-4 flex flex-col gap-2 min-w-0">
+              <div id="aa-music-card" class="rounded-xl bg-[#161e2b] border border-white/5 p-2.5 flex flex-col justify-between flex-1 min-h-0">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500/40 to-indigo-600/40 border border-white/10 shrink-0 flex items-center justify-center">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bae6fd" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold text-[#f1f5f9] truncate">Night Drive</div>
+                    <div class="text-xs text-[#94a3b8] truncate">Яндекс Музыка</div>
+                  </div>
+                </div>
+                <div class="space-y-1.5 mt-2">
+                  <div class="h-1 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full w-3/5 bg-[#38bdf8] rounded-full"></div>
+                  </div>
+                  <div class="flex items-center justify-around text-[#cbd5e1]">
+                    <span class="text-xs">⏮</span>
+                    <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs">❚❚</span>
+                    <span class="text-xs">⏭</span>
+                  </div>
+                </div>
+              </div>
+              <div id="aa-eta-card" class="rounded-xl bg-[#161e2b] border border-white/5 px-2.5 py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0 leading-tight">
+                  <div class="text-xs font-semibold text-[#34d399] tabular-nums">18 мин • 11 км</div>
+                  <div class="text-xs text-[#94a3b8] truncate">Прибытие 23:54</div>
+                </div>
+                <span class="text-xs text-[#94a3b8] font-mono">−2°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================== GS8 CORNER FAB (Mode 1) ===================== -->
+        <button type="button" id="view-fab" class="hidden ov-surface ov-btn absolute bottom-2 left-2 z-[25] w-11 h-11 rounded-2xl border shadow-xl items-center justify-center" title="Открыть панель климата (в APK кнопку можно перетаскивать)">
+          <svg id="fab-fan-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+            <ellipse cx="12" cy="6.2" rx="2.3" ry="3.8"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8"/>
+            <ellipse cx="6.2" cy="12" rx="3.8" ry="2.3"/><ellipse cx="17.8" cy="12" rx="3.8" ry="2.3"/>
+          </svg>
+          <span id="fab-heat-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full"></span>
+        </button>
+
+        <!-- ===================== GS8 CLIMATE OVERLAY ===================== -->
+        <div id="overlay-anchor" class="pointer-events-none absolute inset-x-0 bottom-2 pl-[60px] pr-2 flex justify-center z-20">
+
+          <!-- Mode 2: Expanded Sheet (Front & Rear Climate SIDE-BY-SIDE!) -->
+          <div id="view-sheet" class="pointer-events-auto ov-surface w-full max-w-[694px] rounded-2xl border p-2 shadow-2xl space-y-1.5">
+            <!-- Subtle telemetry micro-strip -->
+            <div id="sheet-telemetry" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-[10px] tabular-nums leading-none pb-0.5">
+              <span>АКБ 14.1 В</span><span>•</span><span>ОЖ 87°</span><span>•</span><span>АКПП 72°</span><span>•</span><span>УОЗ +12.5°</span><span>•</span><span>Турб. 0.4 бар</span>
+            </div>
+
+            <!-- Row 1: Collapse (left, closer to driver) | All heaters (identical 11px font & 16px icons) -->
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-close-sheet" class="ov-btn w-9 h-[46px] shrink-0 rounded-xl border flex items-center justify-center text-xs font-bold" title="Свернуть в иконку в углу">✕</button>
+
+              <button type="button" data-seat="FL" class="ov-btn seat-tile flex-[1] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6l2.5 10h7.5"/><circle cx="6.5" cy="4" r="1"/><path class="wave" d="M13 13c-.8-1.5.8-3 0-4.5"/><path class="wave" d="M16 13c-.8-1.5.8-3 0-4.5"/></svg>
+                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Водитель</span>
+                </div>
+                <div class="flex gap-1 w-14"><span class="seg-bar"></span><span class="seg-bar"></span><span class="seg-bar"></span></div>
+              </button>
+
+              <button type="button" data-seat="FR" class="ov-btn seat-tile flex-[1] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0 scale-x-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6l2.5 10h7.5"/><circle cx="6.5" cy="4" r="1"/><path class="wave" d="M13 13c-.8-1.5.8-3 0-4.5"/><path class="wave" d="M16 13c-.8-1.5.8-3 0-4.5"/></svg>
+                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Пассажир</span>
+                </div>
+                <div class="flex gap-1 w-14"><span class="seg-bar"></span><span class="seg-bar"></span><span class="seg-bar"></span></div>
+              </button>
+
+              <span class="sep-line w-px h-9 mx-0.5 shrink-0"></span>
+
+              <button type="button" id="btn-fdef" class="ov-btn toggle-tile flex-[0.95] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7q7-3 14 0l2 9q-9-2-18 0z"/><path class="wave" d="M8.5 18q-.8-2 0-4t0-3"/><path class="wave" d="M12 18q-.8-2 0-4t0-3"/><path class="wave" d="M15.5 18q-.8-2 0-4t0-3"/></svg>
+                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Лобовое</span>
+                </div>
+                <span class="state-dot h-[3px] w-10 rounded-full"></span>
+              </button>
+
+              <button type="button" id="btn-rdef" class="ov-btn toggle-tile flex-[1.55] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="10" rx="2"/><path class="wave" d="M8.5 19q-.8-2 0-4t0-3"/><path class="wave" d="M12 19q-.8-2 0-4t0-3"/><path class="wave" d="M15.5 19q-.8-2 0-4t0-3"/></svg>
+                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Зад. стекло + Зеркала</span>
+                </div>
+                <span class="state-dot h-[3px] w-10 rounded-full"></span>
+              </button>
+            </div>
+
+            <!-- Row 2: SIDE-BY-SIDE FRONT & REAR CLIMATE CARDS -->
+            <div class="grid grid-cols-12 gap-1.5">
+              <!-- FRONT CLIMATE CARD (8 cols) -->
+              <div id="card-front" class="col-span-8 rounded-xl border p-1.5 space-y-1.5 min-w-0">
+                <div class="flex items-center justify-between px-1">
+                  <span class="zone-hdr text-[10px] font-semibold tracking-wider uppercase leading-none">Передний климат</span>
+                  <button type="button" id="btn-power" class="ov-btn chip-btn h-5 px-2 rounded-md border text-[11px] font-semibold leading-none">⏻ ВКЛ</button>
+                </div>
+
+                <!-- Temps + Fan -->
+                <div class="flex items-center justify-between gap-1 text-xs">
+                  <div class="flex items-center gap-0.5">
+                    <button type="button" id="drv-dec" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">−</button>
+                    <span id="drv-temp" class="text-xs font-semibold tabular-nums w-11 text-center">22.5°</span>
+                    <button type="button" id="drv-inc" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">+</button>
+                  </div>
+
+                  <div class="flex items-center gap-0.5" title="Скорость вентилятора спереди">
+                    <button type="button" id="fan-dec" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">−</button>
+                    <div class="flex items-center gap-1 px-1">
+                      <svg id="fan-icon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+                        <ellipse cx="12" cy="6.2" rx="2.3" ry="3.8"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8"/>
+                        <ellipse cx="6.2" cy="12" rx="3.8" ry="2.3"/><ellipse cx="17.8" cy="12" rx="3.8" ry="2.3"/>
+                      </svg>
+                      <span id="fan-val" class="text-xs font-semibold tabular-nums w-3 text-center">3</span>
+                    </div>
+                    <button type="button" id="fan-inc" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">+</button>
+                  </div>
+
+                  <div class="flex items-center gap-0.5">
+                    <button type="button" id="pass-dec" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">−</button>
+                    <span id="pass-temp" class="text-xs font-semibold tabular-nums w-11 text-center">22.5°</span>
+                    <button type="button" id="pass-inc" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">+</button>
+                  </div>
+                </div>
+
+                <!-- Modes + 2-icon Fresh Air / Recirculation pair -->
+                <div class="flex items-center justify-between gap-1 text-[11px]">
+                  <button type="button" id="btn-mode" class="ov-btn chip-btn h-7 px-1.5 rounded-lg border font-medium flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <svg id="mode-icon" class="w-7 h-5 shrink-0" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <!-- Seated person silhouette on the right with clear breathing room -->
+                      <circle cx="26.2" cy="4.8" r="2.1"/>
+                      <path d="M26.2 8.2L24.6 14.2h-4.4l-2 5"/>
+                      <!-- Windshield + defrost arrow (top-left) -->
+                      <g id="arr-defrost">
+                        <path d="M2.2 7.5Q4.8 3 9 2" stroke-width="1.4"/>
+                        <path d="M12.2 8L7.6 4"/>
+                        <polyline points="7.5 6.5 7.6 4 10.1 4.2"/>
+                      </g>
+                      <!-- Face / cabin arrow (middle, pointing toward chest) -->
+                      <g id="arr-face">
+                        <path d="M6 10.5h11.2"/>
+                        <polyline points="14.8 8.4 17.2 10.5 14.8 12.6"/>
+                      </g>
+                      <!-- Foot arrow (bottom-left, pointing cleanly down-right toward feet) -->
+                      <g id="arr-foot">
+                        <path d="M6 13.8l7.8 4.6"/>
+                        <polyline points="11.2 18.8 13.8 18.4 12.8 16"/>
+                      </g>
+                    </svg>
+                    <span id="btn-mode-text" class="truncate">Лоб Стекло + ноги</span>
+                  </button>
+                  <button type="button" id="btn-ac" class="ov-btn chip-btn h-7 px-1.5 rounded-lg border font-medium">A/C</button>
+                  <button type="button" id="btn-auto" class="ov-btn chip-btn h-7 px-1.5 rounded-lg border font-medium">AUTO</button>
+                  <button type="button" id="btn-sync" class="ov-btn chip-btn h-7 px-1.5 rounded-lg border font-medium">SYNC</button>
+
+                  <!-- 2-button air intake icons: outside fresh air vs cabin recirculation -->
+                  <div class="flex items-center gap-0.5 shrink-0" role="group" aria-label="Забор воздуха">
+                    <button type="button" id="btn-air-out" class="ov-btn h-7 w-9 rounded-lg border flex items-center justify-center" title="Воздух с улицы">
+                      <svg class="w-6 h-4" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6.8 16H4.5v-3.5l5-1 1.6-1.9"/>
+                        <path d="M13.3 6.9L14.5 5.5H27l4.5 5.5v5h-3"/>
+                        <path d="M13.2 16h9.1"/>
+                        <circle cx="10" cy="16.5" r="2.5"/>
+                        <circle cx="25.5" cy="16.5" r="2.5"/>
+                        <path d="M2 8.2h11.5l2.5 3h5.5"/>
+                        <polyline points="19 9.1 21.5 11.2 19 13.3"/>
+                      </svg>
+                    </button>
+                    <button type="button" id="btn-air-in" class="ov-btn h-7 w-9 rounded-lg border flex items-center justify-center" title="Рециркуляция внутри салона">
+                      <svg class="w-6 h-4" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6.8 16H4.5v-3.5l5-1 5-6H27l4.5 5.5v5h-3"/>
+                        <path d="M13.2 16h9.1"/>
+                        <circle cx="10" cy="16.5" r="2.5"/>
+                        <circle cx="25.5" cy="16.5" r="2.5"/>
+                        <path d="M24.5 13h-7.7a2.2 2.2 0 1 1 0-4.4h6.7"/>
+                        <polyline points="21.2 6.8 23.8 8.6 21.2 10.4"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- REAR CLIMATE CARD (4 cols) -->
+              <div id="card-rear" class="col-span-4 rounded-xl border p-1.5 space-y-1.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between px-1">
+                  <span class="zone-hdr text-[10px] font-semibold tracking-wider uppercase leading-none">Задний климат</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" id="rear-off" class="ov-btn chip-btn h-5 px-2 rounded-md border text-[11px] font-semibold leading-none">⏻ ВКЛ</button>
+                    <button type="button" id="btn-settings" class="ov-btn chip-btn h-5 w-6 rounded-md border text-[11px] flex items-center justify-center leading-none" title="Настройки и датчики">⚙</button>
+                  </div>
+                </div>
+
+                <!-- Rear temp + fan in one row -->
+                <div class="flex items-center justify-between gap-1 text-xs">
+                  <div class="flex items-center gap-0.5">
+                    <button type="button" id="rear-t-dec" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">−</button>
+                    <span id="rear-temp" class="text-xs font-semibold tabular-nums w-10 text-center">22.0°</span>
+                    <button type="button" id="rear-t-inc" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">+</button>
+                  </div>
+
+                  <div class="flex items-center gap-0.5" title="Скорость вентилятора сзади">
+                    <button type="button" id="rear-w-dec" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">−</button>
+                    <div class="flex items-center gap-0.5 px-0.5">
+                      <svg id="rear-fan-icon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+                        <ellipse cx="12" cy="6.2" rx="2.3" ry="3.8"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8"/>
+                        <ellipse cx="6.2" cy="12" rx="3.8" ry="2.3"/><ellipse cx="17.8" cy="12" rx="3.8" ry="2.3"/>
+                      </svg>
+                      <span id="rear-wind" class="text-xs font-semibold tabular-nums w-3 text-center">2</span>
+                    </div>
+                    <button type="button" id="rear-w-inc" class="ov-btn chip-btn w-6 h-7 rounded-lg border font-bold">+</button>
+                  </div>
+                </div>
+
+                <!-- Rear airflow mode button (Потолок / Ноги / Потолок+Ноги) -->
+                <button type="button" id="rear-mode" class="ov-btn chip-btn h-7 px-1.5 rounded-lg border font-medium w-full inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-[11px]">
+                  <svg id="rear-mode-icon" class="w-7 h-5 shrink-0" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <!-- Seated person silhouette on the right -->
+                    <circle cx="26.2" cy="4.8" r="2.1"/>
+                    <path d="M26.2 8.2L24.6 14.2h-4.4l-2 5"/>
+                    <!-- Ceiling vent + arrow down-right -->
+                    <g id="rear-arr-ceil">
+                      <path d="M5 2.5h9" stroke-width="1.4"/>
+                      <path d="M9.5 3.5l6.5 6"/>
+                      <polyline points="13.5 9.6 16 9.5 15.6 7"/>
+                    </g>
+                    <!-- Foot arrow -->
+                    <g id="rear-arr-foot">
+                      <path d="M6 13.8l7.8 4.6"/>
+                      <polyline points="11.2 18.8 13.8 18.4 12.8 16"/>
+                    </g>
+                  </svg>
+                  <span id="rear-mode-text" class="truncate">Потолок+Ноги</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ REDESIGNED SETTINGS + MINIMALIST ICON PROBE ============ -->
+        <div id="view-probe" class="hidden absolute inset-0 z-30 bg-[#0D1117] text-[#E2E8F0] p-3 overflow-hidden flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0 flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8] font-bold text-xs shrink-0">GS8</div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель</div>
+                <div class="text-[11px] text-[#94A3B8] truncate">GL 2024 • Поверх Android Auto • Настройки и датчики</div>
+              </div>
+            </div>
+            <button type="button" id="btn-back-aa" class="ov-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-xs font-medium text-[#E2E8F0]">← Назад к AA</button>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2.5 flex-1 min-h-0">
+            <!-- Left column: Settings (5 cols) -->
+            <div class="col-span-5 rounded-xl bg-[#131922] border border-[#263242] p-2.5 flex flex-col justify-between text-xs min-h-0 overflow-y-auto">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[#38BDF8] font-semibold">Настройки панели</span>
+                  <button type="button" id="btn-overlay-perm" class="ov-btn px-2 py-0.5 rounded-full bg-[#34D399]/15 border border-[#34D399]/30 text-[#34D399] text-[11px] font-semibold whitespace-nowrap" title="Разрешение Android «Поверх других окон» — нужно, чтобы панель отображалась поверх Android Auto">● Права OK</button>
+                </div>
+
+                <button type="button" id="btn-panel-active" class="ov-btn w-full px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold text-center">Панель поверх AA: ВКЛ</button>
+
+                <div class="space-y-1 text-[11px]">
+                  <div class="text-[#94A3B8] font-medium">Тема (День / Ночь)</div>
+                  <div class="grid grid-cols-3 gap-1" role="group" aria-label="Тема панели">
+                    <button type="button" id="th-auto" class="ov-btn py-1 rounded-lg border text-[11px] font-medium text-center">По фарам</button>
+                    <button type="button" id="th-day" class="ov-btn py-1 rounded-lg border text-[11px] font-medium text-center">День</button>
+                    <button type="button" id="th-night" class="ov-btn py-1 rounded-lg border text-[11px] font-medium text-center">Ночь</button>
+                  </div>
+                </div>
+
+                <div class="space-y-1 text-[11px]">
+                  <div class="text-[#94A3B8] font-medium">Дневной стиль</div>
+                  <div class="grid grid-cols-2 gap-1" role="group" aria-label="Дневной стиль">
+                    <button type="button" id="style-dark" class="ov-btn py-1 rounded-lg border text-[11px] font-medium text-center">Тёмная</button>
+                    <button type="button" id="style-light" class="ov-btn py-1 rounded-lg border text-[11px] font-medium text-center">Светлая</button>
+                  </div>
+                </div>
+
+                <div class="space-y-1 pt-1 border-t border-[#263242] text-[11px]">
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chk-telemetry" checked class="accent-[#38BDF8]" />
+                    <span>Полоска телеметрии в шторке</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chk-autostart" checked class="accent-[#38BDF8]" />
+                    <span>Автозапуск при старте ГУ</span>
+                  </label>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-[#94A3B8] border-t border-[#263242] pt-1.5 mt-1.5">
+                <span>День: <strong id="probe-day-pct" class="text-[#E2E8F0] tabular-nums">95%</strong></span>
+                <span>Ночь: <strong id="probe-night-pct" class="text-[#E2E8F0] tabular-nums">42%</strong></span>
+              </div>
+            </div>
+
+            <!-- Right column: Minimalist Icon Telemetry Dashboard (7 cols) -->
+            <div class="col-span-7 rounded-xl bg-[#131922] border border-[#263242] p-2.5 flex flex-col justify-between gap-2 min-h-0 overflow-y-auto">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#38BDF8] font-semibold text-xs">Датчики автомобиля</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#34D399]/15 text-[#34D399] text-[11px] font-semibold whitespace-nowrap">● Связь с авто</span>
+              </div>
+
+              <!-- 3x2 basic icon cards -->
+              <div class="grid grid-cols-3 gap-1.5">
+                <!-- Battery -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#34D399]/12 border border-[#34D399]/25 flex items-center justify-center text-[#34D399] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="7" width="17" height="12" rx="2"/><line x1="7" y1="4" x2="7" y2="7"/><line x1="16" y1="4" x2="16" y2="7"/><line x1="15" y1="13" x2="18" y2="13"/><line x1="16.5" y1="11.5" x2="16.5" y2="14.5"/><line x1="6" y1="13" x2="9" y2="13"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">АКБ</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">14.1 В</div>
+                  </div>
+                </div>
+
+                <!-- Engine Coolant -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#F59E0B]/12 border border-[#F59E0B]/25 flex items-center justify-center text-[#F59E0B] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">ОЖ</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">87°C</div>
+                  </div>
+                </div>
+
+                <!-- ATF / Transmission -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/12 border border-[#38BDF8]/25 flex items-center justify-center text-[#38BDF8] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Масло АКПП</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">72°C</div>
+                  </div>
+                </div>
+
+                <!-- Ambient -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/12 border border-[#38BDF8]/25 flex items-center justify-center text-[#7DD3FC] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Улица</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">−2°C</div>
+                  </div>
+                </div>
+
+                <!-- Gear & Speed -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#A78BFA]/12 border border-[#A78BFA]/25 flex items-center justify-center text-[#C4B5FD] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">КПП / Скор.</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">P • 0</div>
+                  </div>
+                </div>
+
+                <!-- Lights / Day-Night (clickable!) -->
+                <button type="button" id="probe-light-card" class="ov-btn text-left rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div id="probe-light-icon-box" class="w-7 h-7 rounded-lg bg-[#F59E0B]/12 border border-[#F59E0B]/25 flex items-center justify-center text-[#FBBF24] shrink-0">
+                    <svg id="probe-sun-svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg id="probe-moon-svg" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Свет</div>
+                    <div id="probe-light-val" class="text-xs font-semibold text-[#F1F5F9]">ДЕНЬ</div>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Engine sensors from native YFTech SDK (no TPMS/wheels) -->
+              <div class="text-[10px] uppercase tracking-wider text-[#64748B] leading-none px-0.5 pt-0.5">Двигатель (штатный SDK)</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <!-- Ignition Advance (УОЗ) -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#F59E0B]/12 border border-[#F59E0B]/25 flex items-center justify-center text-[#F59E0B] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">УОЗ</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">+12.5°</div>
+                  </div>
+                </div>
+
+                <!-- Turbine boost pressure -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/12 border border-[#38BDF8]/25 flex items-center justify-center text-[#38BDF8] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Турбина</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">0.4 бар</div>
+                  </div>
+                </div>
+
+                <!-- Oil pressure -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#34D399]/12 border border-[#34D399]/25 flex items-center justify-center text-[#34D399] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M9.5 14.5h5"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Давл. масла</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">2.8 бар</div>
+                  </div>
+                </div>
+
+                <!-- Intake air temp -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/12 border border-[#38BDF8]/25 flex items-center justify-center text-[#7DD3FC] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Впуск</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">28°C</div>
+                  </div>
+                </div>
+
+                <!-- Exhaust gas temp -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#FB923C]/12 border border-[#FB923C]/25 flex items-center justify-center text-[#FB923C] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6.5 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 2.5-6 0 2 1.5 3 2.5 3s1-2 0-8z"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Выхлоп</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">410°C</div>
+                  </div>
+                </div>
+
+                <!-- Engine RPM -->
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-1.5 flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-[#A78BFA]/12 border border-[#A78BFA]/25 flex items-center justify-center text-[#C4B5FD] shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.5 17a9 9 0 1 1 15 0"/><path d="M12 14l4.5-4.5"/><circle cx="12" cy="14" r="1.5" fill="currentColor" stroke="none"/></svg>
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] text-[#94A3B8]">Обороты</div>
+                    <div class="text-xs font-semibold text-[#F1F5F9] tabular-nums">780</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual 4-seat + defrost status strip -->
+              <div class="rounded-xl bg-[#0D131D] border border-[#223044] px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-[#94A3B8]">Подогревы:</span>
+                <div id="probe-seat-pills" class="flex flex-wrap items-center gap-1"></div>
+              </div>
+
+              <!-- Collapsible diagnostics for first car launch -->
+              <div class="space-y-1.5">
+                <button type="button" id="probe-diag-toggle" class="ov-btn w-full px-2.5 py-1.5 rounded-lg bg-[#0D131D] border border-[#223044] text-[#94A3B8] text-[11px] flex items-center justify-between">
+                  <span>Диагностика (первый запуск)</span>
+                  <span id="probe-diag-arrow" class="text-[10px]">▾</span>
+                </button>
+                <div id="probe-diag-panel" class="hidden space-y-1.5 pt-0.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap gap-1">
+                      <button type="button" id="probe-fdef" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#F59E0B] text-[11px] font-medium">Тест Лоб.</button>
+                      <button type="button" id="probe-rdef" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#F59E0B] text-[11px] font-medium">Тест Зад.</button>
+                      <button type="button" id="probe-fl" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#F59E0B] text-[11px] font-medium">Тест Вод.</button>
+                      <button type="button" id="probe-refresh" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#CBD5E1] text-[11px] font-medium" title="Обновить датчики">↻</button>
+                    </div>
+                    <button type="button" id="probe-log-toggle" class="ov-btn px-2 py-1 rounded-lg bg-[#0D131D] border border-[#223044] text-[#94A3B8] text-[11px]">Лог SDK</button>
+                  </div>
+                  <div id="probe-last-call" class="font-mono text-[10.5px] text-[#34D399] truncate bg-[#090D14] border border-[#1E293B] rounded-lg px-2 py-1"></div>
+                  <pre id="probe-raw-log" class="hidden m-0 p-2 rounded-lg bg-[#090D14] border border-[#1E293B] text-[#CBD5E1] font-mono text-[10px] leading-[1.3] max-h-16 overflow-y-auto whitespace-pre-wrap"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
+      <span>Клик по сиденью: подогрев <code class="text-[var(--foreground)]">3→2→1→0</code> • Иконка в левом углу открывает шторку (точка = активен подогрев) • <code>⚙</code> — Настройки и датчики</span>
+      <span id="toast-msg" class="text-[var(--foreground)] font-medium"></span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const PALETTES = {
+        light: {
+          surface: "rgba(248, 250, 252, 0.94)",
+          card: "#FFFFFF",
+          subCard: "rgba(241, 245, 249, 0.88)",
+          border: "#CBD5E1",
+          text: "#0F172A",
+          muted: "#64748B",
+          heat: "#D97706",
+          heatBg: "rgba(245, 158, 11, 0.14)",
+          cool: "#0284C7",
+          coolBg: "rgba(2, 132, 199, 0.12)",
+          ok: "#059669",
+          okBg: "rgba(5, 150, 105, 0.12)",
+          aaOpacity: 1
+        },
+        day: {
+          surface: "rgba(13, 17, 23, 0.92)",
+          card: "#151C26",
+          subCard: "rgba(18, 25, 36, 0.72)",
+          border: "#2C384A",
+          text: "#F1F5F9",
+          muted: "#94A3B8",
+          heat: "#F59E0B",
+          heatBg: "rgba(245, 158, 11, 0.20)",
+          cool: "#38BDF8",
+          coolBg: "rgba(56, 189, 248, 0.20)",
+          ok: "#34D399",
+          okBg: "rgba(52, 211, 153, 0.17)",
+          aaOpacity: 1
+        },
+        night: {
+          surface: "rgba(5, 7, 10, 0.84)",
+          card: "rgba(11, 15, 21, 0.86)",
+          subCard: "rgba(9, 13, 19, 0.65)",
+          border: "#18202B",
+          text: "#5B6676",
+          muted: "#394250",
+          heat: "#8A4B16",
+          heatBg: "rgba(138, 75, 22, 0.16)",
+          cool: "#215B7A",
+          coolBg: "rgba(33, 91, 122, 0.16)",
+          ok: "#1F664D",
+          okBg: "rgba(31, 102, 77, 0.16)",
+          aaOpacity: 0.62
+        }
+      };
+
+      const WIND_MODES = ["Лоб Стекло", "Лоб Стекло + ноги", "Ноги", "Салон", "Салон+ноги"];
+      const WIND_ENUMS = ["DEFROST", "FOOT_DEFROST", "FOOT", "FACE", "FACE_FOOT"];
+      const REAR_WIND_MODES = ["Потолок", "Ноги", "Потолок+Ноги"];
+      const REAR_WIND_ENUMS = ["FACE", "FOOT", "FACE_FOOT"];
+      const SEAT_SHORT = { FL: "Вод", FR: "Пас" };
+
+      const state = {
+        viewMode: "sheet", // sheet | pill | probe
+        theme: "day", // light | day | night
+        dayStyle: "dark", // dark | light
+        themeMode: "auto", // auto | day | night
+        overlayEnabled: true,
+        autoStart: true,
+        alpha: 95,
+        dayAlpha: 95,
+        nightAlpha: 42,
+        showTelemetry: true,
+        prevBeforeFdef: null,
+        showDiag: false,
+        showRawLog: false,
+        powerOn: true,
+        acOn: true,
+        autoOn: false,
+        syncOn: true,
+        circOn: false, // false = outside fresh air, true = cabin recirculation
+        fdefOn: false,
+        rdefOn: false,
+        driverTemp: 22.5,
+        passTemp: 22.5,
+        rearTemp: 22.0,
+        wind: 3,
+        rearWind: 2,
+        windModeIdx: 1,
+        rearWindModeIdx: 2,
+        heat: { FL: 2, FR: 0 },
+        sdkLog: [
+          "23:35:10  SDK init: OK (ac, seat, info)",
+          "23:35:14  setHeatLevelFL(LEVEL_2) -> true",
+          "23:35:16  performFrontDefrostButtonClick() -> false"
+        ]
+      };
+
+      const $ = (id) => document.getElementById(id);
+      let toastTimer = null;
+
+      function pushLog(line) {
+        const ts = new Date().toTimeString().slice(0, 8);
+        state.sdkLog.unshift(`${ts}  ${line}`);
+        if (state.sdkLog.length > 5) state.sdkLog.pop();
+      }
+
+      function toast(msg) {
+        const el = $("toast-msg");
+        el.textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.textContent = ""; }, 2200);
+      }
+
+      function nextLvl(cur) {
+        return cur === 0 ? 3 : cur === 3 ? 2 : cur === 2 ? 1 : 0;
+      }
+
+      function clampTemp(t) {
+        return Math.min(32, Math.max(16, Math.round(t * 2) / 2));
+      }
+
+      function styleChip(btn, active, activeColor, activeBg, p) {
+        btn.style.backgroundColor = active ? activeBg : p.card;
+        btn.style.borderColor = active ? activeColor : p.border;
+        btn.style.color = active ? activeColor : p.text;
+      }
+
+      function styleCtrlButtons() {
+        const modeMap = { sheet: "m-sheet", pill: "m-pill", probe: "m-probe" };
+        for (const [m, id] of Object.entries(modeMap)) {
+          const active = state.viewMode === m;
+          const b = $(id);
+          b.style.backgroundColor = active ? "var(--primary)" : "transparent";
+          b.style.color = active ? "var(--primary-foreground)" : "var(--muted-foreground)";
+          b.style.borderColor = active ? "var(--primary)" : "var(--border)";
+        }
+        for (const [m, id] of [["light", "t-light"], ["day", "t-day"], ["night", "t-night"]]) {
+          const active = state.theme === m;
+          const b = $(id);
+          b.style.backgroundColor = active ? "var(--primary)" : "transparent";
+          b.style.color = active ? "var(--primary-foreground)" : "var(--muted-foreground)";
+          b.style.borderColor = active ? "var(--primary)" : "var(--border)";
+        }
+      }
+
+      function renderProbe() {
+        const isLight = state.theme === "light";
+        $("probe-day-pct").textContent = `${state.dayAlpha}%`;
+        $("probe-night-pct").textContent = `${state.nightAlpha}%`;
+        $("chk-telemetry").checked = state.showTelemetry;
+        $("chk-autostart").checked = state.autoStart;
+
+        const pBtn = $("btn-panel-active");
+        pBtn.textContent = state.overlayEnabled ? "Панель поверх AA: ВКЛ" : "Панель поверх AA: ВЫКЛ";
+        pBtn.style.backgroundColor = state.overlayEnabled ? (isLight ? "#0284C7" : "#38BDF8") : (isLight ? "#E2E8F0" : "#1F2937");
+        pBtn.style.borderColor = state.overlayEnabled ? (isLight ? "#0284C7" : "#38BDF8") : (isLight ? "#CBD5E1" : "#334155");
+        pBtn.style.color = state.overlayEnabled ? (isLight ? "#FFFFFF" : "#06131F") : (isLight ? "#475569" : "#94A3B8");
+
+        for (const [m, id] of [["auto", "th-auto"], ["day", "th-day"], ["night", "th-night"]]) {
+          const active = state.themeMode === m;
+          const b = $(id);
+          b.style.backgroundColor = active ? (isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(56, 189, 248, 0.18)") : (isLight ? "#F1F5F9" : "#1F2937");
+          b.style.borderColor = active ? (isLight ? "#0284C7" : "#38BDF8") : (isLight ? "#CBD5E1" : "#2D3B4E");
+          b.style.color = active ? (isLight ? "#0284C7" : "#7DD3FC") : (isLight ? "#475569" : "#94A3B8");
+        }
+
+        for (const [m, id] of [["dark", "style-dark"], ["light", "style-light"]]) {
+          const active = state.dayStyle === m;
+          const b = $(id);
+          b.style.backgroundColor = active ? (isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(56, 189, 248, 0.18)") : (isLight ? "#F1F5F9" : "#1F2937");
+          b.style.borderColor = active ? (isLight ? "#0284C7" : "#38BDF8") : (isLight ? "#CBD5E1" : "#2D3B4E");
+          b.style.color = active ? (isLight ? "#0284C7" : "#7DD3FC") : (isLight ? "#475569" : "#94A3B8");
+        }
+
+        const isNight = state.theme === "night";
+        $("probe-sun-svg").classList.toggle("hidden", isNight);
+        $("probe-moon-svg").classList.toggle("hidden", !isNight);
+        $("probe-light-val").textContent = isNight ? "НОЧЬ" : "ДЕНЬ";
+        const box = $("probe-light-icon-box");
+        box.style.color = isNight ? "#93C5FD" : (isLight ? "#D97706" : "#FBBF24");
+        box.style.borderColor = isNight ? "rgba(147,197,253,0.3)" : (isLight ? "rgba(217,119,6,0.35)" : "rgba(251,191,36,0.3)");
+        box.style.backgroundColor = isNight ? "rgba(59,130,246,0.14)" : (isLight ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.14)");
+
+        const pillsHost = $("probe-seat-pills");
+        pillsHost.textContent = "";
+        const items = [
+          ["Вод", state.heat.FL],
+          ["Пас", state.heat.FR],
+          ["Лоб", state.fdefOn ? 1 : 0],
+          ["Зад", state.rdefOn ? 1 : 0]
+        ];
+        for (const [label, h] of items) {
+          const sp = document.createElement("span");
+          sp.className = "px-1.5 py-0.5 rounded-md border text-[11px] tabular-nums";
+          if (h > 0) {
+            sp.textContent = (label !== "Лоб" && label !== "Зад") ? `${label}:${h}` : label;
+            sp.style.color = isLight ? "#D97706" : "#F59E0B";
+            sp.style.borderColor = isLight ? "rgba(217,119,6,0.45)" : "rgba(245,158,11,0.45)";
+            sp.style.backgroundColor = isLight ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.14)";
+          } else {
+            sp.textContent = label;
+            sp.style.color = isLight ? "#64748B" : "#64748B";
+            sp.style.borderColor = isLight ? "#CBD5E1" : "#223044";
+            sp.style.backgroundColor = "transparent";
+          }
+          pillsHost.appendChild(sp);
+        }
+
+        $("probe-diag-panel").classList.toggle("hidden", !state.showDiag);
+        $("probe-diag-arrow").textContent = state.showDiag ? "▴" : "▾";
+        $("probe-last-call").textContent = state.sdkLog[0] || "—";
+        $("probe-raw-log").classList.toggle("hidden", !state.showRawLog);
+        $("probe-raw-log").textContent = state.sdkLog.join("\n");
+      }
+
+      const FAN_DURATIONS = [0, 3.6, 2.5, 1.7, 1.2, 0.85, 0.60, 0.40];
+      let closeAnimTimer = null;
+
+      function hexToGlow(hex, alpha = 0.42) {
+        const clean = hex.replace("#", "");
+        if (clean.length !== 6) return "rgba(56, 189, 248, 0.42)";
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function restartAnim(el, cls) {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      function pulseGlow(el, colorHex) {
+        if (!el || state.theme === "night") return;
+        el.style.setProperty("--glow", hexToGlow(colorHex, 0.46));
+        restartAnim(el, "is-glow");
+      }
+
+      function popNum(id) {
+        restartAnim($(id), "is-pop");
+      }
+
+      function popArrows(svgId) {
+        const svg = $(svgId);
+        if (!svg) return;
+        svg.querySelectorAll("g").forEach((g) => {
+          if (g.style.display !== "none") {
+            g.classList.remove("is-arrow-pop");
+            void g.getBoundingClientRect();
+            g.classList.add("is-arrow-pop");
+          }
+        });
+      }
+
+      function applyFanSpin(svgEl, speed, active) {
+        if (!svgEl) return;
+        const idx = Math.min(7, Math.max(0, speed));
+        if (active && idx > 0) {
+          svgEl.style.animationDuration = `${FAN_DURATIONS[idx]}s`;
+          svgEl.classList.add("fan-spin");
+        } else {
+          svgEl.classList.remove("fan-spin");
+          svgEl.style.animationDuration = "";
+        }
+      }
+
+      function openSheetWithAnim() {
+        clearTimeout(closeAnimTimer);
+        state.overlayEnabled = true;
+        state.viewMode = "sheet";
+        const sheet = $("view-sheet");
+        sheet.classList.remove("sheet-anim-out");
+        render();
+        restartAnim(sheet, "sheet-anim-in");
+      }
+
+      function closeSheetToFabWithAnim() {
+        clearTimeout(closeAnimTimer);
+        const sheet = $("view-sheet");
+        sheet.classList.remove("sheet-anim-in");
+        restartAnim(sheet, "sheet-anim-out");
+        closeAnimTimer = setTimeout(() => {
+          sheet.classList.remove("sheet-anim-out");
+          state.viewMode = "pill";
+          render();
+          restartAnim($("view-fab"), "fab-anim-in");
+        }, 140);
+      }
+
+      function render() {
+        styleCtrlButtons();
+        const p = PALETTES[state.theme];
+        const op = (state.alpha / 100).toFixed(2);
+        const isProbe = state.viewMode === "probe";
+
+        $("aa-screen").classList.toggle("is-night", state.theme === "night");
+        $("aa-screen").classList.toggle("is-light", state.theme === "light");
+        $("view-probe").classList.toggle("hidden", !isProbe);
+        $("view-probe").classList.toggle("flex", isProbe);
+        $("overlay-anchor").classList.toggle("hidden", isProbe || !state.overlayEnabled);
+
+        $("aa-rail").style.opacity = p.aaOpacity;
+        $("aa-canvas").style.opacity = p.aaOpacity;
+        $("alpha-slider").value = String(state.alpha);
+        $("alpha-val").textContent = `${state.alpha}%`;
+
+        const showFab = !isProbe && state.overlayEnabled && state.viewMode === "pill";
+        $("view-fab").classList.toggle("hidden", !showFab);
+        $("view-fab").classList.toggle("flex", showFab);
+        $("view-sheet").classList.toggle("hidden", state.viewMode !== "sheet");
+        $("aa-rail").classList.toggle("pb-14", showFab);
+        $("aa-rail").classList.toggle("pb-2.5", !showFab);
+
+        for (const id of ["view-fab", "view-sheet"]) {
+          const el = $(id);
+          el.style.backgroundColor = p.surface;
+          el.style.borderColor = p.border;
+          el.style.opacity = op;
+          el.style.setProperty("--ov-op", op);
+        }
+
+        // Corner icon state
+        $("fab-fan-icon").style.color = state.powerOn ? p.cool : p.muted;
+        applyFanSpin($("fab-fan-icon"), state.wind, state.powerOn);
+        const anyHeat = state.heat.FL > 0 || state.heat.FR > 0 || state.fdefOn || state.rdefOn;
+        $("fab-heat-dot").classList.toggle("hidden", !anyHeat);
+        $("fab-heat-dot").classList.toggle("dot-breathe", anyHeat);
+        $("fab-heat-dot").style.backgroundColor = p.heat;
+
+        $("sheet-telemetry").classList.toggle("hidden", !state.showTelemetry);
+        $("sheet-telemetry").style.color = p.muted;
+        document.querySelectorAll(".sep-line").forEach((el) => { el.style.backgroundColor = p.border; });
+        document.querySelectorAll(".zone-hdr").forEach((el) => { el.style.color = p.muted; });
+
+        $("card-front").style.backgroundColor = p.subCard;
+        $("card-front").style.borderColor = p.border;
+        $("card-rear").style.backgroundColor = p.subCard;
+        $("card-rear").style.borderColor = p.border;
+
+        // Heater tiles (heat only)
+        document.querySelectorAll(".seat-tile").forEach((tile) => {
+          const z = tile.dataset.seat;
+          const h = state.heat[z];
+          const accent = h > 0 ? p.heat : p.muted;
+          const bg = h > 0 ? p.heatBg : p.card;
+
+          tile.style.backgroundColor = bg;
+          tile.style.borderColor = h > 0 ? accent : p.border;
+          tile.style.color = h > 0 ? accent : p.text;
+
+          tile.querySelectorAll(".seg-bar").forEach((b, i) => {
+            b.style.backgroundColor = i < h ? accent : p.border;
+          });
+          tile.querySelectorAll(".wave").forEach((w) => {
+            w.style.opacity = h > 0 ? "1" : "0.18";
+            w.classList.toggle("wave-anim", h > 0);
+          });
+        });
+
+        for (const [id, on] of [["btn-fdef", state.fdefOn], ["btn-rdef", state.rdefOn]]) {
+          const tile = $(id);
+          tile.style.backgroundColor = on ? p.heatBg : p.card;
+          tile.style.borderColor = on ? p.heat : p.border;
+          tile.style.color = on ? p.heat : p.text;
+          tile.querySelector(".state-dot").style.backgroundColor = on ? p.heat : p.border;
+          tile.querySelectorAll(".wave").forEach((w) => {
+            w.style.opacity = on ? "1" : "0.45";
+            w.classList.toggle("wave-anim", on);
+          });
+        }
+
+        styleChip($("btn-close-sheet"), false, p.muted, p.card, p);
+        $("btn-close-sheet").style.color = p.muted;
+
+        // Temps & fan icons
+        $("drv-temp").textContent = `${state.driverTemp.toFixed(1)}°`;
+        $("drv-temp").style.color = state.powerOn ? p.text : p.muted;
+        $("pass-temp").textContent = `${state.passTemp.toFixed(1)}°`;
+        $("pass-temp").style.color = state.powerOn ? p.text : p.muted;
+        $("fan-val").textContent = String(state.wind);
+        $("fan-val").style.color = state.powerOn ? p.text : p.muted;
+        $("fan-icon").style.color = state.powerOn ? p.cool : p.muted;
+        applyFanSpin($("fan-icon"), state.wind, state.powerOn);
+
+        $("rear-temp").textContent = `${state.rearTemp.toFixed(1)}°`;
+        $("rear-temp").style.color = state.rearWind > 0 ? p.text : p.muted;
+        $("rear-wind").textContent = String(state.rearWind);
+        $("rear-wind").style.color = state.rearWind > 0 ? p.text : p.muted;
+        $("rear-fan-icon").style.color = state.rearWind > 0 ? p.cool : p.muted;
+        applyFanSpin($("rear-fan-icon"), state.rearWind, state.rearWind > 0);
+
+        for (const id of ["drv-dec", "drv-inc", "fan-dec", "fan-inc", "pass-dec", "pass-inc", "rear-t-dec", "rear-t-inc", "rear-w-dec", "rear-w-inc"]) {
+          styleChip($(id), false, p.text, p.card, p);
+        }
+        styleChip($("btn-settings"), false, p.muted, p.card, p);
+        $("btn-settings").style.color = p.muted;
+
+        $("btn-mode-text").textContent = WIND_MODES[state.windModeIdx];
+        const modeEnum = WIND_ENUMS[state.windModeIdx];
+        const showDef = modeEnum === "DEFROST" || modeEnum === "FOOT_DEFROST";
+        const showFace = modeEnum === "FACE" || modeEnum === "FACE_FOOT";
+        const showFoot = modeEnum === "FOOT" || modeEnum === "FOOT_DEFROST" || modeEnum === "FACE_FOOT";
+        $("arr-defrost").style.display = showDef ? "" : "none";
+        $("arr-face").style.display = showFace ? "" : "none";
+        $("arr-foot").style.display = showFoot ? "" : "none";
+        styleChip($("btn-mode"), state.powerOn, p.cool, p.coolBg, p);
+        styleChip($("btn-ac"), state.acOn, p.cool, p.coolBg, p);
+        styleChip($("btn-auto"), state.autoOn, p.ok, p.okBg, p);
+        styleChip($("btn-sync"), state.syncOn, p.ok, p.okBg, p);
+
+        // 2-icon air intake buttons
+        styleChip($("btn-air-out"), !state.circOn, p.cool, p.coolBg, p);
+        styleChip($("btn-air-in"), state.circOn, p.cool, p.coolBg, p);
+
+        $("btn-power").textContent = state.powerOn ? "⏻ ВКЛ" : "⏻ ВЫКЛ";
+        styleChip($("btn-power"), state.powerOn, p.ok, p.okBg, p);
+        if (!state.powerOn) $("btn-power").style.color = p.muted;
+        const rearOn = state.rearWind > 0;
+        $("rear-off").textContent = rearOn ? "⏻ ВКЛ" : "⏻ ВЫКЛ";
+        styleChip($("rear-off"), rearOn, p.ok, p.okBg, p);
+        if (!rearOn) $("rear-off").style.color = p.muted;
+
+        $("rear-mode-text").textContent = REAR_WIND_MODES[state.rearWindModeIdx];
+        const rEnum = REAR_WIND_ENUMS[state.rearWindModeIdx];
+        $("rear-arr-ceil").style.display = (rEnum === "FACE" || rEnum === "FACE_FOOT") ? "" : "none";
+        $("rear-arr-foot").style.display = (rEnum === "FOOT" || rEnum === "FACE_FOOT") ? "" : "none";
+        styleChip($("rear-mode"), rearOn, p.cool, p.coolBg, p);
+
+        renderProbe();
+      }
+
+      function cycleHeat(z, btnEl) {
+        state.heat[z] = nextLvl(state.heat[z]);
+        const lvl = state.heat[z] === 0 ? "OFF" : `LEVEL_${state.heat[z]}`;
+        pushLog(`setHeatLevel${z}(${lvl}) -> true`);
+        toast(`Подогрев ${SEAT_SHORT[z]}: ${state.heat[z] || "выкл"}`);
+        render();
+        pulseGlow(btnEl, PALETTES[state.theme].heat);
+      }
+
+      // Wire top controls
+      $("m-sheet").addEventListener("click", openSheetWithAnim);
+      $("m-pill").addEventListener("click", () => {
+        clearTimeout(closeAnimTimer);
+        state.overlayEnabled = true;
+        state.viewMode = "pill";
+        render();
+        restartAnim($("view-fab"), "fab-anim-in");
+      });
+      $("m-probe").addEventListener("click", () => { clearTimeout(closeAnimTimer); state.viewMode = "probe"; render(); });
+      $("t-light").addEventListener("click", () => { state.theme = "light"; state.dayStyle = "light"; state.alpha = state.dayAlpha; render(); });
+      $("t-day").addEventListener("click", () => { state.theme = "day"; state.dayStyle = "dark"; state.alpha = state.dayAlpha; render(); });
+      $("t-night").addEventListener("click", () => { state.theme = "night"; state.alpha = state.nightAlpha; render(); });
+      $("alpha-slider").addEventListener("input", (e) => {
+        state.alpha = Number(e.target.value);
+        if (state.theme === "night") state.nightAlpha = state.alpha;
+        else state.dayAlpha = state.alpha;
+        render();
+      });
+
+      $("view-fab").addEventListener("click", openSheetWithAnim);
+      $("btn-close-sheet").addEventListener("click", closeSheetToFabWithAnim);
+      $("btn-settings").addEventListener("click", () => { state.viewMode = "probe"; render(); });
+      $("btn-back-aa").addEventListener("click", openSheetWithAnim);
+      $("btn-overlay-perm").addEventListener("click", () => { toast("Разрешение Android «Поверх других окон» выдано"); });
+      $("btn-panel-active").addEventListener("click", () => {
+        state.overlayEnabled = !state.overlayEnabled;
+        toast(state.overlayEnabled ? "Панель поверх AA включена" : "Панель поверх AA скрыта");
+        render();
+      });
+      $("th-auto").addEventListener("click", () => {
+        state.themeMode = "auto";
+        toast("Тема переключается автоматически по фарам авто");
+        render();
+      });
+      $("th-day").addEventListener("click", () => {
+        state.themeMode = "day";
+        state.theme = state.dayStyle === "light" ? "light" : "day";
+        state.alpha = state.dayAlpha;
+        toast("Тема: всегда день");
+        render();
+      });
+      $("th-night").addEventListener("click", () => {
+        state.themeMode = "night";
+        state.theme = "night";
+        state.alpha = state.nightAlpha;
+        toast("Тема: всегда ночь");
+        render();
+      });
+      $("style-dark").addEventListener("click", () => {
+        state.dayStyle = "dark";
+        if (state.theme !== "night") state.theme = "day";
+        toast("Дневной стиль: тёмный");
+        render();
+      });
+      $("style-light").addEventListener("click", () => {
+        state.dayStyle = "light";
+        if (state.theme !== "night") state.theme = "light";
+        toast("Дневной стиль: светлый");
+        render();
+      });
+      $("chk-telemetry").addEventListener("change", (e) => { state.showTelemetry = e.target.checked; render(); });
+      $("chk-autostart").addEventListener("change", (e) => {
+        state.autoStart = e.target.checked;
+        toast(state.autoStart ? "Автозапуск при старте ГУ включён" : "Автозапуск при старте ГУ выключен");
+        render();
+      });
+      $("probe-diag-toggle").addEventListener("click", () => { state.showDiag = !state.showDiag; render(); });
+      $("probe-log-toggle").addEventListener("click", () => { state.showRawLog = !state.showRawLog; render(); });
+      $("probe-light-card").addEventListener("click", () => {
+        const dayTheme = state.dayStyle === "light" ? "light" : "day";
+        state.theme = state.theme === "night" ? dayTheme : "night";
+        state.alpha = state.theme === "night" ? state.nightAlpha : state.dayAlpha;
+        render();
+      });
+
+      document.querySelectorAll(".seat-tile").forEach((b) => {
+        const z = b.dataset.seat;
+        b.addEventListener("click", () => cycleHeat(z, b));
+      });
+
+      const toggleFdef = () => {
+        if (!state.fdefOn) {
+          state.prevBeforeFdef = {
+            powerOn: state.powerOn,
+            acOn: state.acOn,
+            autoOn: state.autoOn,
+            wind: state.wind,
+            windModeIdx: state.windModeIdx,
+            circOn: state.circOn
+          };
+          state.fdefOn = true;
+          state.powerOn = true;
+          state.wind = 7;
+          state.acOn = true;
+          state.autoOn = false;
+          state.windModeIdx = 0;
+          state.circOn = false;
+          pushLog("performFrontDefrostButtonClick() -> true (MAX, A/C, DEFROST, OUTSIDE)");
+          toast("Лобовое ВКЛ: обдув MAX, A/C, Лоб Стекло");
+        } else {
+          state.fdefOn = false;
+          if (state.prevBeforeFdef) {
+            state.powerOn = state.prevBeforeFdef.powerOn;
+            state.acOn = state.prevBeforeFdef.acOn;
+            state.autoOn = state.prevBeforeFdef.autoOn;
+            state.wind = state.prevBeforeFdef.wind;
+            state.windModeIdx = state.prevBeforeFdef.windModeIdx;
+            state.circOn = state.prevBeforeFdef.circOn;
+            state.prevBeforeFdef = null;
+          }
+          pushLog("performFrontDefrostButtonClick() -> true (restore prev mode)");
+          toast("Лобовое ВЫКЛ: возвращён предыдущий режим");
+        }
+        render();
+        pulseGlow($("btn-fdef"), PALETTES[state.theme].heat);
+        popNum("fan-val");
+        popArrows("mode-icon");
+      };
+      const toggleRdef = () => {
+        state.rdefOn = !state.rdefOn;
+        pushLog("performRearDefrostButtonClick() -> true");
+        toast(`Обогрев зад. стекла + зеркал: ${state.rdefOn ? "ВКЛ" : "ВЫКЛ"}`);
+        render();
+        pulseGlow($("btn-rdef"), PALETTES[state.theme].heat);
+      };
+      $("btn-fdef").addEventListener("click", toggleFdef);
+      $("btn-rdef").addEventListener("click", toggleRdef);
+
+      $("probe-refresh").addEventListener("click", () => { pushLog("readSnapshot() -> OK"); render(); });
+      $("probe-fdef").addEventListener("click", toggleFdef);
+      $("probe-rdef").addEventListener("click", toggleRdef);
+      $("probe-fl").addEventListener("click", () => cycleHeat("FL", $("probe-fl")));
+
+      // Air intake 2-icon pair
+      $("btn-air-out").addEventListener("click", () => {
+        if (state.circOn) {
+          state.circOn = false;
+          pushLog("airCirculation -> OUTSIDE");
+          toast("Забор воздуха: с улицы");
+          render();
+        }
+        pulseGlow($("btn-air-out"), PALETTES[state.theme].cool);
+      });
+      $("btn-air-in").addEventListener("click", () => {
+        if (!state.circOn) {
+          state.circOn = true;
+          pushLog("airCirculation -> INNER");
+          toast("Забор воздуха: рециркуляция");
+          render();
+        }
+        pulseGlow($("btn-air-in"), PALETTES[state.theme].cool);
+      });
+
+      const stepDrv = (d, btnEl) => {
+        state.driverTemp = clampTemp(state.driverTemp + d);
+        if (state.syncOn) state.passTemp = state.driverTemp;
+        pushLog(`setDriverTemperature(${state.driverTemp.toFixed(1)}) -> true`);
+        render();
+        popNum("drv-temp");
+        if (state.syncOn) popNum("pass-temp");
+        pulseGlow(btnEl, PALETTES[state.theme].cool);
+      };
+      $("drv-dec").addEventListener("click", () => stepDrv(-0.5, $("drv-dec")));
+      $("drv-inc").addEventListener("click", () => stepDrv(0.5, $("drv-inc")));
+      $("pass-dec").addEventListener("click", () => {
+        state.passTemp = clampTemp(state.passTemp - 0.5);
+        state.syncOn = false;
+        render();
+        popNum("pass-temp");
+        pulseGlow($("pass-dec"), PALETTES[state.theme].cool);
+      });
+      $("pass-inc").addEventListener("click", () => {
+        state.passTemp = clampTemp(state.passTemp + 0.5);
+        state.syncOn = false;
+        render();
+        popNum("pass-temp");
+        pulseGlow($("pass-inc"), PALETTES[state.theme].cool);
+      });
+
+      const stepWind = (d, btnEl) => {
+        state.wind = Math.min(7, Math.max(0, state.wind + d));
+        state.powerOn = state.wind > 0;
+        if (state.wind === 0) {
+          state.fdefOn = false;
+          state.prevBeforeFdef = null;
+        }
+        state.autoOn = false;
+        pushLog(`setWindSpeed(${state.wind === 0 ? "OFF" : "LEVEL_" + state.wind}) -> true`);
+        render();
+        popNum("fan-val");
+        pulseGlow(btnEl, PALETTES[state.theme].cool);
+      };
+      $("fan-dec").addEventListener("click", () => stepWind(-1, $("fan-dec")));
+      $("fan-inc").addEventListener("click", () => stepWind(+1, $("fan-inc")));
+
+      $("btn-mode").addEventListener("click", () => {
+        const prevSnapshot = {
+          powerOn: state.powerOn,
+          acOn: state.acOn,
+          autoOn: state.autoOn,
+          wind: state.wind,
+          windModeIdx: state.windModeIdx,
+          circOn: state.circOn
+        };
+        state.windModeIdx = (state.windModeIdx + 1) % WIND_MODES.length;
+        state.autoOn = false;
+        const label = WIND_MODES[state.windModeIdx];
+        if (WIND_ENUMS[state.windModeIdx] === "DEFROST") {
+          if (!state.prevBeforeFdef) state.prevBeforeFdef = prevSnapshot;
+          state.fdefOn = true;
+          state.powerOn = true;
+          state.wind = 7;
+          state.acOn = true;
+          state.circOn = false;
+          pushLog("setWindMode(DEFROST) -> true (fdef ON, wind=7, A/C ON, AUTO OFF)");
+          toast("Обдув: Лоб Стекло — включён подогрев лобового и обдув 7");
+          popNum("fan-val");
+        } else {
+          state.fdefOn = false;
+          state.prevBeforeFdef = null;
+          pushLog(`setWindMode(${WIND_ENUMS[state.windModeIdx]}) -> true`);
+          toast(`Обдув: ${label}`);
+        }
+        render();
+        pulseGlow($("btn-mode"), PALETTES[state.theme].cool);
+        popArrows("mode-icon");
+      });
+      $("btn-ac").addEventListener("click", () => {
+        state.acOn = !state.acOn;
+        render();
+        pulseGlow($("btn-ac"), PALETTES[state.theme].cool);
+      });
+      $("btn-auto").addEventListener("click", () => {
+        state.autoOn = !state.autoOn;
+        state.powerOn = true;
+        render();
+        pulseGlow($("btn-auto"), PALETTES[state.theme].ok);
+      });
+      $("btn-sync").addEventListener("click", () => {
+        state.syncOn = !state.syncOn;
+        if (state.syncOn) state.passTemp = state.driverTemp;
+        render();
+        pulseGlow($("btn-sync"), PALETTES[state.theme].ok);
+      });
+
+      const togglePwr = () => {
+        state.powerOn = !state.powerOn;
+        if (state.powerOn && state.wind === 0) state.wind = 2;
+        if (!state.powerOn) {
+          state.autoOn = false;
+          state.fdefOn = false;
+          state.prevBeforeFdef = null;
+        }
+        pushLog(`${state.powerOn ? "performPowerButtonClick" : "performOffButtonClick"}() -> true`);
+        toast(state.powerOn ? "Передний климат: ВКЛ" : "Передний климат: ВЫКЛ");
+        render();
+        pulseGlow($("btn-power"), state.powerOn ? PALETTES[state.theme].ok : PALETTES[state.theme].muted);
+      };
+      $("btn-power").addEventListener("click", togglePwr);
+
+      $("rear-t-dec").addEventListener("click", () => {
+        state.rearTemp = clampTemp(state.rearTemp - 0.5);
+        render();
+        popNum("rear-temp");
+        pulseGlow($("rear-t-dec"), PALETTES[state.theme].cool);
+      });
+      $("rear-t-inc").addEventListener("click", () => {
+        state.rearTemp = clampTemp(state.rearTemp + 0.5);
+        render();
+        popNum("rear-temp");
+        pulseGlow($("rear-t-inc"), PALETTES[state.theme].cool);
+      });
+      $("rear-w-dec").addEventListener("click", () => {
+        state.rearWind = Math.max(0, state.rearWind - 1);
+        render();
+        popNum("rear-wind");
+        pulseGlow($("rear-w-dec"), PALETTES[state.theme].cool);
+      });
+      $("rear-w-inc").addEventListener("click", () => {
+        state.rearWind = Math.min(7, state.rearWind + 1);
+        render();
+        popNum("rear-wind");
+        pulseGlow($("rear-w-inc"), PALETTES[state.theme].cool);
+      });
+      $("rear-off").addEventListener("click", () => {
+        state.rearWind = state.rearWind > 0 ? 0 : 2;
+        toast(state.rearWind === 0 ? "Задний климат: ВЫКЛ" : "Задний климат: ВКЛ");
+        render();
+        pulseGlow($("rear-off"), state.rearWind > 0 ? PALETTES[state.theme].ok : PALETTES[state.theme].muted);
+      });
+      $("rear-mode").addEventListener("click", () => {
+        state.rearWindModeIdx = (state.rearWindModeIdx + 1) % REAR_WIND_MODES.length;
+        if (state.rearWind === 0) state.rearWind = 2;
+        pushLog(`setRearAcWindMode(${REAR_WIND_ENUMS[state.rearWindModeIdx]}) -> true`);
+        toast(`Задний обдув: ${REAR_WIND_MODES[state.rearWindModeIdx]}`);
+        render();
+        pulseGlow($("rear-mode"), PALETTES[state.theme].cool);
+        popArrows("rear-mode-icon");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
