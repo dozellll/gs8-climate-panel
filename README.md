@@ -8,6 +8,9 @@
 > **Подробная инструкция установки на ГУ (с фото):** [`INSTALL.md`](INSTALL.md)  
 > **Интерактивное демо в браузере:** [`docs/demo.html`](docs/demo.html) (скачайте и откройте локально в любом браузере)
 
+> [!CAUTION]
+> **Отказ от ответственности:** приложение и все инструкции предоставляются **«как есть» (AS IS)** без каких-либо гарантий. **Автор не несёт никакой ответственности ни за какие прямые или косвенные последствия** (сбои ГУ, потерю гарантии, некорректную работу климата/датчиков, ДТП, порчу имущества и любые другие риски). **Каждый устанавливает и использует приложение самостоятельно, полностью на свой страх и риск.**
+
 ---
 
 ## Превью экранов и анимаций
@@ -89,10 +92,10 @@ adb install -r gs8-climate-bar-v1.7.0-release.apk
 - Удаляется штатно через настройки Android или `adb uninstall com.gs8tools.climate`.
 - Приложение не собирает никакие данные и **не выходит в сеть в фоне**. Единственный сетевой запрос — по нажатию кнопки **«Проверить обновления»** (HTTPS с GitHub `latest.json`, строгий белый список доменов, проверка контрольной суммы `SHA-256` перед установкой).
 - Код скомпилирован и минифицирован (R8/ProGuard) и подписан Release-ключом (`APK Signature Scheme v2`).
-- Использование — на ваш страх и риск. Не отвлекайтесь от дороги во время движения.
+- **Отказ от ответственности (AS IS):** приложение, файлы и инструкции распространяются **«как есть»**, без каких-либо явных или подразумеваемых гарантий. **Автор не несёт никакой ответственности ни за что** — включая сбои или выход из строя ГУ, потерю дилерской гарантии, некорректные показания датчиков или работу климата, потерю данных, ДТП и любой прямой или косвенный ущерб. **Все действия по установке, настройке и использованию вы выполняете самостоятельно, исключительно на свой страх и риск.** Не отвлекайтесь от дороги во время движения.
 
 ---
 
 ## English Summary
 
-**GS8 Climate Panel v1.7.0** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units that provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, trip + avg consumption, odometer, current trip distance from `sig=1548`; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`) via `CarLightManager`. Includes Dark, Light, and auto-dimmed Night themes, smooth 60 FPS animations immune to `ro.aosp.animation=0`, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`).
+**GS8 Climate Panel v1.7.0** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units that provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, trip + avg consumption, odometer, current trip distance from `sig=1548`; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`) via `CarLightManager`. Includes Dark, Light, and auto-dimmed Night themes, smooth 60 FPS animations immune to `ro.aosp.animation=0`, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`). **Disclaimer:** Provided strictly "AS IS" without warranty of any kind; the author assumes zero liability for any damages, malfunctions, or consequences — install and use entirely at your own risk.
