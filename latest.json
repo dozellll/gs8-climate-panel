@@ -1,7 +1,7 @@
 {
-  "versionCode": 16,
-  "versionName": "1.6.2",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.6.2-release.apk",
-  "sha256": "0042d1bf0e3fc503d79d2ccd7f4c768d57e09266431153ad6ee3e17425b1e46f",
-  "notes": "Точный уровень топлива по двум поплавкам бака AWD (s1527+s1528) со сглаживанием"
+  "versionCode": 17,
+  "versionName": "1.7.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.7.0-release.apk",
+  "sha256": "c2b99aff96564cec26af889b414cf3e9ce05c6d9eae2612263ec6dbb0df7579b",
+  "notes": "Управление Wi-Fi в настройках: вкл/выкл, подключение к сохранённым сетям в 1 тап и переход к «Все сети»"
 }
