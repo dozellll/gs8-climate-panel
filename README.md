@@ -10,6 +10,20 @@
 
 ---
 
+## Превью экранов и анимаций
+
+<p align="center">
+  <img src="docs/img/render-showcase.gif" alt="GS8 Климат-панель v1.7.0 — превью всех экранов и анимаций" width="820" />
+</p>
+
+| Тёмная тема поверх Android Auto | Светлая дневная тема |
+| --- | --- |
+| ![Тёмная тема поверх Android Auto](docs/img/render-sheet-dark.png) | ![Светлая дневная тема](docs/img/render-sheet-light.png) |
+| **Ночной режим (по фарам)** | **Настройки, 12 датчиков CAN, Wi-Fi и OTA** |
+| ![Ночной режим по фарам](docs/img/render-sheet-night.png) | ![Настройки, 12 датчиков CAN, Wi-Fi и OTA](docs/img/render-settings.png) |
+
+---
+
 ## Возможности
 
 - **Минималистичный оверлей поверх Android Auto:**
