@@ -1,10 +1,10 @@
-# GS8 Климат-панель v1.7.0
+# GS8 Климат-панель v1.8.0
 
 Компактная нативная панель управления климатом, подогревами и базовой телеметрией **прямо поверх Android Auto** для **GAC GS8 II (комплектация GL 2024)**.
 
 Больше не нужно выходить из навигатора в штатное приложение GAC, чтобы включить подогрев сидений, обогрев лобового стекла, поменять температуру или переключить поток воздуха.
 
-> **Скачать APK (v1.7.0, Android 9 / API 28):** [`apk/gs8-climate-bar-v1.7.0-release.apk`](apk/gs8-climate-bar-v1.7.0-release.apk)  
+> **Скачать APK (v1.8.0, Android 9 / API 28):** [`apk/gs8-climate-bar-v1.8.0-release.apk`](apk/gs8-climate-bar-v1.8.0-release.apk)  
 > **Подробная инструкция установки на ГУ (с фото):** [`INSTALL.md`](INSTALL.md)  
 > **Интерактивное демо в браузере:** [`docs/demo.html`](docs/demo.html) (скачайте и откройте локально в любом браузере)
 
@@ -16,7 +16,7 @@
 ## Превью экранов и анимаций
 
 <p align="center">
-  <img src="docs/img/render-showcase.gif" alt="GS8 Климат-панель v1.7.0 — превью всех экранов и анимаций" width="820" />
+  <img src="docs/img/render-showcase.gif" alt="GS8 Климат-панель v1.8.0 — превью всех экранов и анимаций" width="820" />
 </p>
 
 | Тёмная тема поверх Android Auto | Светлая дневная тема |
@@ -52,10 +52,14 @@
   - Включение габаритов (`CarLightManager.isSmallLightEnabled`, `sig=262`) или ближнего света (`isLowLightEnabled`, `sig=209`) корректно переводит панель в ночной режим — как в штатной службе ГУ `A60BA88BDayNightModeMission`.
 - **Обновление по Wi-Fi прямо с ГУ (`v1.6.0`):**
   - В настройках добавлена кнопка **«Проверить обновления»** — в фоне в сеть не ходит, скачивает манифест `latest.json` с GitHub, проверяет `SHA-256` и запускает штатный установщик Android 9 поверх текущей версии (без ноутбука и без ADB).
-- **Управление Wi-Fi в настройках (`v1.7.0`):**
-  - В карточке **Wi-Fi** можно включать/выключать Wi-Fi, подключаться к сохранённым сетям (iPhone, Samsung и др.) в 1 тап и переходить к системным настройкам «Все сети».
+- **Управление Wi-Fi в настройках (`v1.7.0` / фикс `v1.8.0`):**
+  - В карточке **Wi-Fi** можно включать/выключать Wi-Fi, подключаться к сохранённым сетям (iPhone, Samsung и др.) в 1 тап и переходить к «Все сети». В `v1.8.0` кнопка **`Включить`** автоматически пытается погасить хотспот AA и, если прошивка ГУ блокирует переключение, сразу открывает системный экран Wi-Fi; при выключении Wi-Fi пытается поднять хотспот AA обратно.
+- **Новое в `v1.8.0`:**
+  - **Крупнее шрифты (`+2 sp`)** во всей шторке климата и в настройках с выверенной вёрсткой под `1280×720` (ширина шторки увеличена до `1120 dp`).
+  - **Быстрые функции авто** вместо диагностического блока справа: **«Дворники: Сервис»** (`CarSettingsManager`) и **«ESP: ВКЛ/ВЫКЛ»** (`CarDriveManager`, `TCS_OFF_VDC_OFF ↔ ESP_ON`).
+  - **Умная карточка «АКБ»:** при заглушенном моторе показывает напряжение + расчётный `%` заряда покоя, при заведённом — статус зарядки (`Заряд` / `Норма` / `Низк.` / `Разряд`) и учитывает штатное предупреждение `LowBatteryWarning`.
 - **Лёгкий вес:**
-  - Без AndroidX и Material, размер APK — **~132 КБ** (релизная сборка с R8-оптимизацией и цифровой подписью).
+  - Без AndroidX и Material, размер APK — **~175 КБ** (релизная сборка с R8-оптимизацией и цифровой подписью).
 
 ---
 
@@ -65,17 +69,17 @@
 
 ### Вариант 1: Через ADB (с Windows-ноутбука)
 ```powershell
-adb install -r gs8-climate-bar-v1.7.0-release.apk
+adb install -r gs8-climate-bar-v1.8.0-release.apk
 ```
 > **Если ранее стояла тестовая (debug) версия `v1.1–v1.3`:** из-за перехода на постоянный Release-ключ нужно один раз выполнить:
 > ```powershell
 > adb uninstall com.gs8tools.climate
-> adb install -r gs8-climate-bar-v1.7.0-release.apk
+> adb install -r gs8-climate-bar-v1.8.0-release.apk
 > ```
 > Дальнейшие релизы (`v1.5+`) будут обновляться поверх без удаления.
 
 ### Вариант 2: С флешки / через файловый менеджер на ГУ
-1. Скопируйте [`gs8-climate-bar-v1.7.0-release.apk`](apk/gs8-climate-bar-v1.7.0-release.apk) на флешку или скачайте прямо на ГУ.
+1. Скопируйте [`gs8-climate-bar-v1.8.0-release.apk`](apk/gs8-climate-bar-v1.8.0-release.apk) на флешку или скачайте прямо на ГУ.
 2. При необходимости удалите старую debug-версию (`v1.1–v1.3`).
 3. Установите APK обычным способом (`/system` не изменяется).
 
@@ -98,4 +102,4 @@ adb install -r gs8-climate-bar-v1.7.0-release.apk
 
 ## English Summary
 
-**GS8 Climate Panel v1.7.0** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units that provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, trip + avg consumption, odometer, current trip distance from `sig=1548`; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`) via `CarLightManager`. Includes Dark, Light, and auto-dimmed Night themes, smooth 60 FPS animations immune to `ro.aosp.animation=0`, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`). **Disclaimer:** Provided strictly "AS IS" without warranty of any kind; the author assumes zero liability for any damages, malfunctions, or consequences — install and use entirely at your own risk.
+**GS8 Climate Panel v1.8.0** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units that provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, quick car toggles (Wiper Service Mode via `CarSettingsManager`, ESP ON/OFF via `CarDriveManager`), smart 12V battery status (`getBatteryVoltage` + `getLowBatteryWarningLevel`), and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, trip + avg consumption, odometer, current trip distance from `sig=1548`; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`) via `CarLightManager`. Includes Dark, Light, and auto-dimmed Night themes, enlarged `+2 sp` fonts, smooth 60 FPS animations immune to `ro.aosp.animation=0`, Wi-Fi OTA updater, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`). **Disclaimer:** Provided strictly "AS IS" without warranty of any kind; the author assumes zero liability for any damages, malfunctions, or consequences — install and use entirely at your own risk.

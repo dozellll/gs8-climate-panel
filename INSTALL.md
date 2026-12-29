@@ -60,7 +60,7 @@
 Откройте **PowerShell** на ноутбуке (правой кнопкой по кнопке «Пуск» → *Терминал* или *Windows PowerShell*).
 
 ### Вариант А — если `adb` на ноутбуке ещё не установлен
-Скопируйте и выполните этот блок целиком (он сам скачает официальные `platform-tools` от Google, загрузит актуальный APK `v1.7.0` и установит его на ГУ):
+Скопируйте и выполните этот блок целиком (он сам скачает официальные `platform-tools` от Google, загрузит актуальный APK `v1.8.0` и установит его на ГУ):
 
 ```powershell
 if (!(Test-Path "$env:USERPROFILE\platform-tools\adb.exe")) {
@@ -68,15 +68,15 @@ if (!(Test-Path "$env:USERPROFILE\platform-tools\adb.exe")) {
     Expand-Archive "$env:TEMP\pt.zip" -DestinationPath "$env:USERPROFILE" -Force
 }
 & "$env:USERPROFILE\platform-tools\adb.exe" devices
-curl.exe -L "https://github.com/dozellll/gs8-climate-panel/raw/main/apk/gs8-climate-bar-v1.7.0-release.apk" -o "$env:TEMP\gs8-v1.7.0.apk"
-& "$env:USERPROFILE\platform-tools\adb.exe" install -r "$env:TEMP\gs8-v1.7.0.apk"
+curl.exe -L "https://github.com/dozellll/gs8-climate-panel/raw/main/apk/gs8-climate-bar-v1.8.0-release.apk" -o "$env:TEMP\gs8-v1.8.0.apk"
+& "$env:USERPROFILE\platform-tools\adb.exe" install -r "$env:TEMP\gs8-v1.8.0.apk"
 ```
 
 ### Вариант Б — если `adb` уже стоит
 Одна строка:
 
 ```powershell
-curl.exe -L "https://github.com/dozellll/gs8-climate-panel/raw/main/apk/gs8-climate-bar-v1.7.0-release.apk" -o "$env:TEMP\gs8-v1.7.0.apk"; & "$env:USERPROFILE\platform-tools\adb.exe" install -r "$env:TEMP\gs8-v1.7.0.apk"
+curl.exe -L "https://github.com/dozellll/gs8-climate-panel/raw/main/apk/gs8-climate-bar-v1.8.0-release.apk" -o "$env:TEMP\gs8-v1.8.0.apk"; & "$env:USERPROFILE\platform-tools\adb.exe" install -r "$env:TEMP\gs8-v1.8.0.apk"
 ```
 
 В конце должно появиться **`Success`**. После этого кабель можно отключать — для обычной работы Android Auto ничего возвращать не нужно (при следующем подключении телефона порт сам переходит в штатный режим).
@@ -96,7 +96,7 @@ curl.exe -L "https://github.com/dozellll/gs8-climate-panel/raw/main/apk/gs8-clim
 ## Шаг 6. Дальнейшие обновления БЕЗ ноутбука (по Wi-Fi)
 
 1. Включите точку доступа Wi-Fi на телефоне (iPhone или Android).
-2. В приложении **GS8 Климат → Настройки панели** найдите карточку **Wi-Fi**, нажмите **«ВКЛ»** и выберите свою сеть (если подключаетесь первый раз — нажмите **«Все сети»** и введите пароль).
+2. В приложении **GS8 Климат → Настройки панели** найдите карточку **Wi-Fi**, нажмите **«Включить»** (если прошивка ГУ блокирует включение при активном хотспоте AA — автоматически откроется системный экран Wi-Fi) и выберите свою сеть.
 3. Нажмите кнопку **«Проверить обновления»**.
 4. Если доступна новая версия — нажмите **«Скачать v…»** (файл скачается и проверится по `SHA-256`).
 5. При самом первом обновлении Android 9 один раз откроет экран *«Установка неизвестных приложений»* — включите тумблер, вернитесь назад и нажмите **«Установить»** (файл повторно не скачивается).

@@ -1,7 +1,7 @@
 {
-  "versionCode": 17,
-  "versionName": "1.7.0",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.7.0-release.apk",
-  "sha256": "c2b99aff96564cec26af889b414cf3e9ce05c6d9eae2612263ec6dbb0df7579b",
-  "notes": "Управление Wi-Fi в настройках: вкл/выкл, подключение к сохранённым сетям в 1 тап и переход к «Все сети»"
+  "versionCode": 18,
+  "versionName": "1.8.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.8.0-release.apk",
+  "sha256": "c34ca5f892925792c7e8591bea488df890e19944e4cfc0040cdd0eb2e4e83f52",
+  "notes": "Шрифты +2 sp, быстрые функции (Сервис дворников + ESP), умная карточка АКБ, фикс кнопки Wi-Fi с попыткой восстановления хотспота AA, убрана диагностика"
 }

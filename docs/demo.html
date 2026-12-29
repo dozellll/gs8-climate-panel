@@ -456,28 +456,28 @@
         <div id="overlay-anchor" class="pointer-events-none absolute inset-x-0 bottom-2 pl-[60px] pr-2 flex justify-center z-20">
 
           <!-- Mode 2: Expanded Sheet (Front & Rear Climate SIDE-BY-SIDE!) -->
-          <div id="view-sheet" class="pointer-events-auto ov-surface w-full max-w-[694px] rounded-2xl border p-2 shadow-2xl space-y-1.5">
+          <div id="view-sheet" class="pointer-events-auto ov-surface w-full max-w-[716px] rounded-2xl border p-2 shadow-2xl space-y-1.5">
             <!-- Subtle telemetry micro-strip -->
-            <div id="sheet-telemetry" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-[10px] tabular-nums leading-none pb-0.5">
+            <div id="sheet-telemetry" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-[11px] tabular-nums leading-none pb-0.5">
               <span>АКБ 14.0 В</span><span>•</span><span>ОЖ 86°</span><span>•</span><span>Улица -1.5°C</span><span>•</span><span>Топливо 52%</span><span>•</span><span>8.6 л/100</span>
             </div>
 
-            <!-- Row 1: Collapse (left, closer to driver) | All heaters (identical 11px font & 16px icons) -->
+            <!-- Row 1: Collapse (left, closer to driver) | All heaters (identical 12px font & 17px icons) -->
             <div class="flex items-center gap-1.5">
-              <button type="button" id="btn-close-sheet" class="ov-btn w-9 h-[46px] shrink-0 rounded-xl border flex items-center justify-center text-xs font-bold" title="Свернуть в иконку в углу">✕</button>
+              <button type="button" id="btn-close-sheet" class="ov-btn w-9 h-[50px] shrink-0 rounded-xl border flex items-center justify-center text-[13px] font-bold" title="Свернуть в иконку в углу">✕</button>
 
               <button type="button" data-seat="FL" class="ov-btn seat-tile flex-[1] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6l2.5 10h7.5"/><circle cx="6.5" cy="4" r="1"/><path class="wave" d="M13 13c-.8-1.5.8-3 0-4.5"/><path class="wave" d="M16 13c-.8-1.5.8-3 0-4.5"/></svg>
-                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Водитель</span>
+                  <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6l2.5 10h7.5"/><circle cx="6.5" cy="4" r="1"/><path class="wave" d="M13 13c-.8-1.5.8-3 0-4.5"/><path class="wave" d="M16 13c-.8-1.5.8-3 0-4.5"/></svg>
+                  <span class="text-[12px] font-medium leading-none whitespace-nowrap">Водитель</span>
                 </div>
                 <div class="flex gap-1 w-14"><span class="seg-bar"></span><span class="seg-bar"></span><span class="seg-bar"></span></div>
               </button>
 
               <button type="button" data-seat="FR" class="ov-btn seat-tile flex-[1] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <svg class="w-4 h-4 shrink-0 scale-x-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6l2.5 10h7.5"/><circle cx="6.5" cy="4" r="1"/><path class="wave" d="M13 13c-.8-1.5.8-3 0-4.5"/><path class="wave" d="M16 13c-.8-1.5.8-3 0-4.5"/></svg>
-                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Пассажир</span>
+                  <svg class="w-[17px] h-[17px] shrink-0 scale-x-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 6l2.5 10h7.5"/><circle cx="6.5" cy="4" r="1"/><path class="wave" d="M13 13c-.8-1.5.8-3 0-4.5"/><path class="wave" d="M16 13c-.8-1.5.8-3 0-4.5"/></svg>
+                  <span class="text-[12px] font-medium leading-none whitespace-nowrap">Пассажир</span>
                 </div>
                 <div class="flex gap-1 w-14"><span class="seg-bar"></span><span class="seg-bar"></span><span class="seg-bar"></span></div>
               </button>
@@ -486,16 +486,16 @@
 
               <button type="button" id="btn-fdef" class="ov-btn toggle-tile flex-[0.95] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7q7-3 14 0l2 9q-9-2-18 0z"/><path class="wave" d="M8.5 18q-.8-2 0-4t0-3"/><path class="wave" d="M12 18q-.8-2 0-4t0-3"/><path class="wave" d="M15.5 18q-.8-2 0-4t0-3"/></svg>
-                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Лобовое</span>
+                  <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7q7-3 14 0l2 9q-9-2-18 0z"/><path class="wave" d="M8.5 18q-.8-2 0-4t0-3"/><path class="wave" d="M12 18q-.8-2 0-4t0-3"/><path class="wave" d="M15.5 18q-.8-2 0-4t0-3"/></svg>
+                  <span class="text-[12px] font-medium leading-none whitespace-nowrap">Лобовое</span>
                 </div>
                 <span class="state-dot h-[3px] w-10 rounded-full"></span>
               </button>
 
               <button type="button" id="btn-rdef" class="ov-btn toggle-tile flex-[1.55] rounded-xl border px-2 py-1.5 flex flex-col items-center gap-1 min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="10" rx="2"/><path class="wave" d="M8.5 19q-.8-2 0-4t0-3"/><path class="wave" d="M12 19q-.8-2 0-4t0-3"/><path class="wave" d="M15.5 19q-.8-2 0-4t0-3"/></svg>
-                  <span class="text-[11px] font-medium leading-none whitespace-nowrap">Зад. стекло + Зеркала</span>
+                  <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="10" rx="2"/><path class="wave" d="M8.5 19q-.8-2 0-4t0-3"/><path class="wave" d="M12 19q-.8-2 0-4t0-3"/><path class="wave" d="M15.5 19q-.8-2 0-4t0-3"/></svg>
+                  <span class="text-[12px] font-medium leading-none whitespace-nowrap">Зад. стекло + Зеркала</span>
                 </div>
                 <span class="state-dot h-[3px] w-10 rounded-full"></span>
               </button>
@@ -658,8 +658,8 @@
             <div class="min-w-0 flex items-center gap-2.5">
               <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8] font-bold text-xs shrink-0">GS8</div>
               <div class="min-w-0">
-                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v1.7.0</div>
-                <div class="text-[11px] text-[#94A3B8] truncate">GL 2024 • Поверх Android Auto • Настройки и датчики</div>
+                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v1.8.0</div>
+                <div class="text-[11.5px] text-[#94A3B8] truncate">GL 2024 • Поверх Android Auto • Настройки и датчики</div>
               </div>
             </div>
             <button type="button" id="btn-back-aa" class="ov-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-xs font-medium text-[#E2E8F0]">← Назад к AA</button>
@@ -704,13 +704,13 @@
                   </label>
                 </div>
 
-                <!-- Wi-Fi control card (v1.7.0) -->
-                <div id="probe-wifi-card" class="rounded-xl bg-[#0D131D] border border-[#223044] p-2 space-y-1.5 text-[11px]">
+                <!-- Wi-Fi control card (v1.8.0) -->
+                <div id="probe-wifi-card" class="rounded-xl bg-[#0D131D] border border-[#223044] p-2 space-y-1.5 text-[11.5px]">
                   <div class="flex items-center justify-between gap-1.5">
                     <span class="font-semibold text-[#F1F5F9]">Wi-Fi</span>
                     <span id="wifi-status-text" class="flex-1 truncate text-[#34D399] font-medium">iPhone</span>
-                    <button type="button" id="wifi-toggle-btn" class="ov-btn px-2 py-0.5 rounded-md border text-[10.5px] font-semibold">ВКЛ</button>
-                    <button type="button" id="wifi-all-btn" class="ov-btn px-2 py-0.5 rounded-md border border-[#334155] bg-[#1F2937] text-[#94A3B8] text-[10.5px] font-medium">Все сети</button>
+                    <button type="button" id="wifi-toggle-btn" class="ov-btn px-2 py-0.5 rounded-md border text-[11px] font-semibold">ВКЛ</button>
+                    <button type="button" id="wifi-all-btn" class="ov-btn px-2 py-0.5 rounded-md border border-[#334155] bg-[#1F2937] text-[#94A3B8] text-[11px] font-medium">Все сети</button>
                   </div>
                   <div id="wifi-chips-row" class="flex items-center gap-1 overflow-x-auto"></div>
                 </div>
@@ -728,7 +728,7 @@
               </div>
             </div>
 
-            <!-- Right column: 12 Live CAN Sensors (v1.7.0) -->
+            <!-- Right column: 12 Live CAN Sensors + Quick Car Functions (v1.8.0) -->
             <div class="col-span-7 rounded-xl bg-[#131922] border border-[#263242] p-2.5 flex flex-col justify-between gap-2 min-h-0 overflow-y-auto">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[#38BDF8] font-semibold text-xs">Датчики автомобиля</span>
@@ -751,8 +751,8 @@
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="7" width="17" height="12" rx="2"/><line x1="7" y1="4" x2="7" y2="7"/><line x1="16" y1="4" x2="16" y2="7"/><line x1="15" y1="13" x2="18" y2="13"/><line x1="16.5" y1="11.5" x2="16.5" y2="14.5"/><line x1="6" y1="13" x2="9" y2="13"/></svg>
                   </div>
                   <div class="min-w-0 leading-tight">
-                    <div class="text-[10px] text-[#94A3B8]">АКБ</div>
-                    <div id="s-volt" class="text-xs font-semibold text-[#F1F5F9] tabular-nums">14.0 В</div>
+                    <div class="text-[10.5px] text-[#94A3B8]">АКБ</div>
+                    <div id="s-volt" class="text-[12.5px] font-semibold text-[#F1F5F9] tabular-nums truncate">14.0 В • Заряд</div>
                   </div>
                 </div>
                 <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-2 flex items-center gap-2">
@@ -854,25 +854,14 @@
                 <div id="probe-seat-pills" class="flex flex-wrap items-center gap-1"></div>
               </div>
 
-              <!-- Collapsible diagnostics for first car launch -->
-              <div class="space-y-1.5">
-                <button type="button" id="probe-diag-toggle" class="ov-btn w-full px-2.5 py-1.5 rounded-lg bg-[#0D131D] border border-[#223044] text-[#94A3B8] text-[11px] flex items-center justify-between">
-                  <span>Диагностика (первый запуск)</span>
-                  <span id="probe-diag-arrow" class="text-[10px]">▾</span>
-                </button>
-                <div id="probe-diag-panel" class="hidden space-y-1.5 pt-0.5">
-                  <div class="flex flex-wrap items-center justify-between gap-1.5">
-                    <div class="flex flex-wrap gap-1">
-                      <button type="button" id="probe-fdef" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#F59E0B] text-[11px] font-medium">Тест Лоб.</button>
-                      <button type="button" id="probe-rdef" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#F59E0B] text-[11px] font-medium">Тест Зад.</button>
-                      <button type="button" id="probe-fl" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#F59E0B] text-[11px] font-medium">Тест Вод.</button>
-                      <button type="button" id="probe-refresh" class="ov-btn px-2 py-1 rounded-lg bg-[#1F2937] border border-[#334155] text-[#CBD5E1] text-[11px] font-medium" title="Обновить датчики">↻</button>
-                    </div>
-                    <button type="button" id="probe-log-toggle" class="ov-btn px-2 py-1 rounded-lg bg-[#0D131D] border border-[#223044] text-[#94A3B8] text-[11px]">Лог SDK</button>
-                  </div>
-                  <div id="probe-last-call" class="font-mono text-[10.5px] text-[#34D399] truncate bg-[#090D14] border border-[#1E293B] rounded-lg px-2 py-1"></div>
-                  <pre id="probe-raw-log" class="hidden m-0 p-2 rounded-lg bg-[#090D14] border border-[#1E293B] text-[#CBD5E1] font-mono text-[10px] leading-[1.3] max-h-16 overflow-y-auto whitespace-pre-wrap"></pre>
+              <!-- Quick car functions (v1.8.0: Wiper service + ESP ON/OFF) -->
+              <div class="space-y-1.5 pt-0.5">
+                <div class="text-[#38BDF8] font-semibold text-xs">Быстрые функции авто</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btn-wiper-service" class="ov-btn h-9 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">Дворники: Сервис</button>
+                  <button type="button" id="btn-esp-toggle" class="ov-btn h-9 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">ESP: ВКЛ</button>
                 </div>
+                <div class="text-[10.5px] text-[#94A3B8]">Дворники переводятся в сервис на стоящем авто • ESP включается после перезапуска</div>
               </div>
             </div>
           </div>
@@ -958,6 +947,8 @@
         showTelemetry: true,
         wifiOn: true,
         wifiNet: "iPhone",
+        wiperServiceOn: false,
+        espOn: true,
         otaState: "idle",
         otaPct: 0,
         rpm: 1420,
@@ -1098,36 +1089,49 @@
           pillsHost.appendChild(sp);
         }
 
-        $("probe-diag-panel").classList.toggle("hidden", !state.showDiag);
-        $("probe-diag-arrow").textContent = state.showDiag ? "▴" : "▾";
-        $("probe-last-call").textContent = state.sdkLog[0] || "—";
-        $("probe-raw-log").classList.toggle("hidden", !state.showRawLog);
-        $("probe-raw-log").textContent = state.sdkLog.join("\n");
-
-        const fmtRpm = String(state.rpm).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-        $("s-rpm").textContent = fmtRpm;
-        $("s-gear").textContent = `${state.speed > 0 ? "D" : "P"} • ${state.speed}`;
-        $("s-climate").textContent = state.powerOn ? `ВКЛ • ${state.driverTemp.toFixed(1)}°` : "ВЫКЛ";
-
+        const warnCol = isLight ? "#D97706" : "#F59E0B";
+        const warnBg = isLight ? "rgba(217,119,6,0.12)" : "rgba(245,158,11,0.15)";
+        const warnBd = isLight ? "rgba(217,119,6,0.40)" : "rgba(245,158,11,0.45)";
         const okCol = isLight ? "#059669" : "#34D399";
         const okBg = isLight ? "rgba(5,150,105,0.12)" : "rgba(52,211,153,0.15)";
         const okBd = isLight ? "rgba(5,150,105,0.35)" : "rgba(52,211,153,0.35)";
         const cBg = isLight ? "#F1F5F9" : "#1F2937";
         const cBd = isLight ? "#CBD5E1" : "#2D3B4E";
+        const acCol = isLight ? "#0284C7" : "#38BDF8";
+        const acBg = isLight ? "rgba(2,132,199,0.13)" : "rgba(56,189,248,0.18)";
+
+        const wiperBtn = $("btn-wiper-service");
+        wiperBtn.textContent = state.wiperServiceOn ? "Дворники: Сервис ВКЛ" : "Дворники: Сервис";
+        wiperBtn.style.backgroundColor = state.wiperServiceOn ? warnBg : cBg;
+        wiperBtn.style.borderColor = state.wiperServiceOn ? warnBd : cBd;
+        wiperBtn.style.color = state.wiperServiceOn ? warnCol : (isLight ? "#0F172A" : "#F1F5F9");
+
+        const espBtn = $("btn-esp-toggle");
+        espBtn.textContent = state.espOn ? "ESP: ВКЛ" : "ESP: ВЫКЛ";
+        espBtn.style.backgroundColor = state.espOn ? okBg : warnBg;
+        espBtn.style.borderColor = state.espOn ? okBd : warnBd;
+        espBtn.style.color = state.espOn ? okCol : warnCol;
+
+        const fmtRpm = String(state.rpm).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        $("s-rpm").textContent = fmtRpm;
+        $("s-volt").textContent = state.rpm > 300 ? "14.0 В • Заряд" : "12.6 В • 89%";
+        $("s-gear").textContent = `${state.speed > 0 ? "D" : "P"} • ${state.speed}`;
+        $("s-climate").textContent = state.powerOn ? `ВКЛ • ${state.driverTemp.toFixed(1)}°` : "ВЫКЛ";
+
         const wStatus = $("wifi-status-text");
-        wStatus.textContent = state.wifiOn ? (state.wifiNet || "Вкл • нет сети") : "Выкл";
+        wStatus.textContent = state.wifiOn ? (state.wifiNet || "Вкл • нет сети") : "Хотспот AA";
         wStatus.style.color = (state.wifiOn && state.wifiNet) ? okCol : "#94A3B8";
         const wBtn = $("wifi-toggle-btn");
-        wBtn.textContent = state.wifiOn ? "ВКЛ" : "ВЫКЛ";
-        wBtn.style.backgroundColor = state.wifiOn ? okBg : cBg;
-        wBtn.style.borderColor = state.wifiOn ? okBd : cBd;
-        wBtn.style.color = state.wifiOn ? okCol : "#94A3B8";
+        wBtn.textContent = state.wifiOn ? "ВКЛ" : "Включить";
+        wBtn.style.backgroundColor = state.wifiOn ? okBg : acBg;
+        wBtn.style.borderColor = state.wifiOn ? okBd : acCol;
+        wBtn.style.color = state.wifiOn ? okCol : acCol;
         const chipsHost = $("wifi-chips-row");
         chipsHost.textContent = "";
         if (!state.wifiOn) {
           const sp = document.createElement("span");
-          sp.className = "text-[10.5px] text-[#64748B]";
-          sp.textContent = "Включите Wi-Fi для быстрого подключения";
+          sp.className = "text-[11px] text-[#64748B]";
+          sp.textContent = "Активен хотспот Android Auto";
           chipsHost.appendChild(sp);
         } else {
           for (const net of ["iPhone", "Galaxy S25", "Home_5G"]) {
@@ -1159,17 +1163,17 @@
           otaStatus.textContent = "Проверка latest.json на GitHub…";
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "found") {
-          otaBtn.textContent = "Скачать v1.7.1";
+          otaBtn.textContent = "Скачать v1.8.1";
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = "Доступна v1.7.1 — нажмите для загрузки";
+          otaStatus.textContent = "Доступна v1.8.1 — нажмите для загрузки";
           otaStatus.style.color = okCol;
         } else if (state.otaState === "dl") {
           otaBtn.textContent = `Загрузка ${state.otaPct}%`;
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = `Загрузка v1.7.1: ${state.otaPct}%…`;
+          otaStatus.textContent = `Загрузка v1.8.1: ${state.otaPct}%…`;
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "ok") {
-          otaBtn.textContent = "Установить v1.7.1";
+          otaBtn.textContent = "Установить v1.8.1";
           otaStatus.classList.remove("hidden");
           otaStatus.textContent = "SHA-256 OK — готов к установке поверх";
           otaStatus.style.color = okCol;
@@ -1470,8 +1474,16 @@
         toast(state.autoStart ? "Автозапуск при старте ГУ включён" : "Автозапуск при старте ГУ выключен");
         render();
       });
-      $("probe-diag-toggle").addEventListener("click", () => { state.showDiag = !state.showDiag; render(); });
-      $("probe-log-toggle").addEventListener("click", () => { state.showRawLog = !state.showRawLog; render(); });
+      $("btn-wiper-service").addEventListener("click", () => {
+        state.wiperServiceOn = !state.wiperServiceOn;
+        toast(state.wiperServiceOn ? "Дворники переведены в сервисный режим" : "Дворники возвращены в обычное положение");
+        renderProbe();
+      });
+      $("btn-esp-toggle").addEventListener("click", () => {
+        state.espOn = !state.espOn;
+        toast(state.espOn ? "ESP включён" : "ESP выключен (TCS/VDC OFF)");
+        renderProbe();
+      });
       $("probe-light-card").addEventListener("click", () => {
         const dayTheme = state.dayStyle === "light" ? "light" : "day";
         state.theme = state.theme === "night" ? dayTheme : "night";
@@ -1531,11 +1543,6 @@
       };
       $("btn-fdef").addEventListener("click", toggleFdef);
       $("btn-rdef").addEventListener("click", toggleRdef);
-
-      $("probe-refresh").addEventListener("click", () => { pushLog("readSnapshot() -> OK"); render(); });
-      $("probe-fdef").addEventListener("click", toggleFdef);
-      $("probe-rdef").addEventListener("click", toggleRdef);
-      $("probe-fl").addEventListener("click", () => cycleHeat("FL", $("probe-fl")));
 
       // Air intake 2-icon pair
       $("btn-air-out").addEventListener("click", () => {
