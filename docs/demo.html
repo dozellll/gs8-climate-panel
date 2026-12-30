@@ -658,7 +658,7 @@
             <div class="min-w-0 flex items-center gap-2.5">
               <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8] font-bold text-xs shrink-0">GS8</div>
               <div class="min-w-0">
-                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v1.9.1</div>
+                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v2.0.0</div>
                 <div class="text-[11.5px] text-[#94A3B8] truncate">GL 2024 • Поверх Android Auto • Настройки и датчики</div>
               </div>
             </div>
@@ -876,7 +876,7 @@
             </div>
           </div>
 
-          <!-- Remote Start Modal (v1.9.1) -->
+          <!-- Remote Start Modal (v2.0.0) -->
           <div id="rs-modal" class="hidden absolute inset-0 z-40 bg-black/65 flex items-center justify-center p-4">
             <div class="w-[780px] max-w-full rounded-2xl bg-[#131922] border border-[#2C384A] p-4 space-y-2.5 shadow-2xl">
               <div class="flex items-center justify-between gap-3">
@@ -1271,17 +1271,17 @@
           otaStatus.textContent = "Проверка latest.json на GitHub…";
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "found") {
-          otaBtn.textContent = "Скачать v1.9.1";
+          otaBtn.textContent = "Скачать v2.0.0";
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = "Доступна v1.9.1 — нажмите для загрузки";
+          otaStatus.textContent = "Доступна v2.0.0 — нажмите для загрузки";
           otaStatus.style.color = okCol;
         } else if (state.otaState === "dl") {
           otaBtn.textContent = `Загрузка ${state.otaPct}%`;
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = `Загрузка v1.9.1: ${state.otaPct}%…`;
+          otaStatus.textContent = `Загрузка v2.0.0: ${state.otaPct}%…`;
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "ok") {
-          otaBtn.textContent = "Установить v1.9.1";
+          otaBtn.textContent = "Установить v2.0.0";
           otaStatus.classList.remove("hidden");
           otaStatus.textContent = "SHA-256 OK — готов к установке поверх";
           otaStatus.style.color = okCol;

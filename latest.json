@@ -1,7 +1,7 @@
 {
-  "versionCode": 21,
-  "versionName": "1.9.1",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.9.1-release.apk",
-  "sha256": "c194dc25894aaf0772d7da01456c18fd07e10a78e863d1fcb96c6dda43802791",
-  "notes": "Исправлен автозапуск с ключа (без сломанного сигнала замка sig=402), живая диагностика двери/BCM в окне настроек, поправлен заголовок"
+  "versionCode": 22,
+  "versionName": "2.0.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.0.0-release.apk",
+  "sha256": "57ef1a7b2aee22fcaa51f17ac4a60784269f9c9e9109db85cb370a25fb001e16",
+  "notes": "5 стилей шторки на выбор в настройках (Классика, Нижний док, Кокпит с силуэтом салона, Левое крыло, Спорт HUD); свободная иконка без изменений"
 }
