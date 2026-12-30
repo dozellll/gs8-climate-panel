@@ -1,7 +1,7 @@
 {
-  "versionCode": 20,
-  "versionName": "1.9.0",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.9.0-release.apk",
-  "sha256": "0fede58ad37fb077ccbd7cbe94c0bf187a0949f0191318faed4d15d0004d4fe4",
-  "notes": "Автозапуск с ключа (Зима ≤ +3°C / Лето ≥ +4°C, задержка 30 с, скорость 1), автоперезапуск после OTA и выхода из сна"
+  "versionCode": 21,
+  "versionName": "1.9.1",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.9.1-release.apk",
+  "sha256": "c194dc25894aaf0772d7da01456c18fd07e10a78e863d1fcb96c6dda43802791",
+  "notes": "Исправлен автозапуск с ключа (без сломанного сигнала замка sig=402), живая диагностика двери/BCM в окне настроек, поправлен заголовок"
 }
