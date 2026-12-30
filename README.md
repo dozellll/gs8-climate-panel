@@ -22,8 +22,13 @@
 | Тёмная тема поверх Android Auto | Светлая дневная тема |
 | --- | --- |
 | ![Тёмная тема поверх Android Auto](docs/img/render-sheet-dark.png) | ![Светлая дневная тема](docs/img/render-sheet-light.png) |
-| **Ночной режим (по фарам)** | **Настройки, 12 датчиков CAN, Дворники / ESP, Wi-Fi и OTA** |
-| ![Ночной режим по фарам](docs/img/render-sheet-night.png) | ![Настройки, 12 датчиков CAN, Дворники / ESP, Wi-Fi и OTA](docs/img/render-settings.png) |
+| **Ночной режим (по фарам)** | **Настройки, 12 датчиков CAN, Автозапуск, Дворники / ESP, Wi-Fi и OTA** |
+| ![Ночной режим по фарам](docs/img/render-sheet-night.png) | ![Настройки, 12 датчиков CAN, Автозапуск, Дворники / ESP, Wi-Fi и OTA](docs/img/render-settings.png) |
+
+<p align="center">
+  <strong>Автозапуск с ключа (Зима ≤ +3°C / Лето ≥ +4°C, задержка 30 с)</strong><br />
+  <img src="docs/img/render-remote-start.png" alt="Автозапуск с ключа — настройки Зима и Лето" width="820" />
+</p>
 
 ---
 

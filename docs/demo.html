@@ -875,6 +875,70 @@
               </div>
             </div>
           </div>
+
+          <!-- Remote Start Modal (v1.9.1) -->
+          <div id="rs-modal" class="hidden absolute inset-0 z-40 bg-black/65 flex items-center justify-center p-4">
+            <div class="w-[780px] max-w-full rounded-2xl bg-[#131922] border border-[#2C384A] p-4 space-y-2.5 shadow-2xl">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="text-base font-semibold text-[#F1F5F9]">Автозапуск с ключа</div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[11px] font-medium text-[#38BDF8] whitespace-nowrap">Зима ≤ +3°C • Лето ≥ +4°C</span>
+                </div>
+                <button type="button" id="btn-rs-close" class="ov-btn px-3 py-1 rounded-lg bg-[#34D399]/15 border border-[#34D399]/40 text-xs font-semibold text-[#34D399]">Готово</button>
+              </div>
+
+              <div id="rs-modal-status" class="rounded-xl bg-[#0D131D] border border-[#223044] px-3 py-2 text-[11.5px] leading-snug text-[#F1F5F9] font-mono whitespace-pre-line"></div>
+
+              <div class="text-[11px] text-[#94A3B8]">Срабатывает 1 раз после запуска мотора в P (скорость 0), если за время задержки не открывалась дверь и не переключалась КПП.</div>
+
+              <div class="space-y-1">
+                <div class="text-[11.5px] text-[#94A3B8]">Задержка после запуска (для прогрева генератора)</div>
+                <div class="grid grid-cols-4 gap-2">
+                  <button type="button" data-rs-delay="15" class="rs-delay-btn ov-btn h-8 rounded-lg border text-xs font-semibold">15 с</button>
+                  <button type="button" data-rs-delay="30" class="rs-delay-btn ov-btn h-8 rounded-lg border text-xs font-semibold">30 с</button>
+                  <button type="button" data-rs-delay="45" class="rs-delay-btn ov-btn h-8 rounded-lg border text-xs font-semibold">45 с</button>
+                  <button type="button" data-rs-delay="60" class="rs-delay-btn ov-btn h-8 rounded-lg border text-xs font-semibold">60 с</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-3 flex flex-col justify-between gap-2">
+                  <div class="space-y-1.5">
+                    <div class="text-sm font-semibold text-[#F59E0B]">Зима (+3°C и ниже)</div>
+                    <div class="text-[11px] text-[#94A3B8] leading-snug">Лобовое → скорость строго 1, зад. стекло + зеркала, оба передних сиденья.</div>
+                    <div class="space-y-1 pt-0.5 text-[12px]">
+                      <div class="flex items-center justify-between"><span class="text-[#94A3B8]">Температура</span><span class="font-semibold text-[#F1F5F9] tabular-nums">23.0°</span></div>
+                      <div class="flex items-center justify-between"><span class="text-[#94A3B8]">Вентилятор</span><span class="font-semibold text-[#F1F5F9] tabular-nums">1</span></div>
+                      <div class="flex items-center justify-between"><span class="text-[#94A3B8]">Подогрев Водитель</span><span class="font-semibold text-[#F59E0B] tabular-nums">3</span></div>
+                      <div class="flex items-center justify-between"><span class="text-[#94A3B8]">Подогрев Пассажир</span><span class="font-semibold text-[#F59E0B] tabular-nums">3</span></div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                      <span class="px-2 py-0.5 rounded-md bg-[#F59E0B]/15 border border-[#F59E0B]/40 text-[#F59E0B] font-medium">✓ Лобовое</span>
+                      <span class="px-2 py-0.5 rounded-md bg-[#F59E0B]/15 border border-[#F59E0B]/40 text-[#F59E0B] font-medium">✓ Зад. стекло + Зеркала</span>
+                    </div>
+                  </div>
+                  <button type="button" id="btn-rs-test-winter" class="ov-btn h-9 w-full rounded-lg bg-[#1F2937] border border-[#F59E0B]/70 text-[#F59E0B] text-xs font-semibold">Тест Зима</button>
+                </div>
+
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-3 flex flex-col justify-between gap-2">
+                  <div class="space-y-1.5">
+                    <div class="text-sm font-semibold text-[#34D399]">Лето (+4°C и выше)</div>
+                    <div class="text-[11px] text-[#94A3B8] leading-snug">A/C обязательно, обдув «Лоб Стекло + ноги», скорость 1, все подогревы ВЫКЛ.</div>
+                    <div class="space-y-1 pt-0.5 text-[12px]">
+                      <div class="flex items-center justify-between"><span class="text-[#94A3B8]">Температура</span><span class="font-semibold text-[#F1F5F9] tabular-nums">21.0°</span></div>
+                      <div class="flex items-center justify-between"><span class="text-[#94A3B8]">Вентилятор</span><span class="font-semibold text-[#F1F5F9] tabular-nums">1</span></div>
+                      <div class="flex items-center justify-between"><span class="text-[#94A3B8]">Обдув</span><span class="font-semibold text-[#38BDF8]">Лоб Стекло + ноги</span></div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                      <span class="px-2 py-0.5 rounded-md bg-[#34D399]/15 border border-[#34D399]/40 text-[#34D399] font-medium">✓ A/C обязательно</span>
+                      <span class="px-2 py-0.5 rounded-md bg-[#1F2937] border border-[#334155] text-[#CBD5E1] font-medium">✓ Все подогревы ВЫКЛ</span>
+                    </div>
+                  </div>
+                  <button type="button" id="btn-rs-test-summer" class="ov-btn h-9 w-full rounded-lg bg-[#1F2937] border border-[#34D399]/70 text-[#34D399] text-xs font-semibold">Тест Лето</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -960,6 +1024,10 @@
         wiperServiceOn: false,
         espOn: true,
         rsEnabled: false,
+        rsDlgOpen: false,
+        rsDelay: 30,
+        rsModalState: "done",
+        rsModalSeason: "winter",
         otaState: "idle",
         otaPct: 0,
         rpm: 1420,
@@ -1129,8 +1197,28 @@
         rsBtn.style.borderColor = state.rsEnabled ? okBd : cBd;
         rsBtn.style.color = state.rsEnabled ? okCol : "#94A3B8";
         $("rs-summary").textContent = state.rsEnabled
-          ? "Зима ≤ +3°C • Лето ≥ +4°C • Задержка 30 с • 08:15 Зима (-5.0°C)"
-          : "Зима ≤ +3°C • Лето ≥ +4°C • Задержка 30 с";
+          ? `Зима ≤ +3°C • Лето ≥ +4°C • Задержка ${state.rsDelay} с • 08:15 Зима (-4.5°C)`
+          : `Зима ≤ +3°C • Лето ≥ +4°C • Задержка ${state.rsDelay} с`;
+
+        const rsModal = $("rs-modal");
+        if (rsModal) {
+          rsModal.classList.toggle("hidden", !state.rsDlgOpen);
+          document.querySelectorAll(".rs-delay-btn").forEach((b) => {
+            const sel = Number(b.dataset.rsDelay) === state.rsDelay;
+            b.style.backgroundColor = sel ? acBg : cBg;
+            b.style.borderColor = sel ? acCol : cBd;
+            b.style.color = sel ? acCol : "#F1F5F9";
+          });
+          const isSum = state.rsModalSeason === "summer";
+          const tempStr = isSum ? "+22.0°C" : "-4.5°C";
+          const line3 = state.rsModalState === "wait"
+            ? "Статус: Ожидание: 18 с…"
+            : (isSum ? "Последний запуск: 14:20 • Лето (+22.0°C)" : "Последний запуск: 08:15 • Зима (-4.5°C)");
+          $("rs-modal-status").textContent =
+            `RPM: ${state.rpm} • КПП: P • Улица: ${tempStr} • Дверь(s188): 0\n` +
+            `Питание: ON/SYSTEMON • BCM: D=000000 F=00040\n` +
+            line3;
+        }
 
         const fmtRpm = String(state.rpm).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
         $("s-rpm").textContent = fmtRpm;
@@ -1510,7 +1598,44 @@
         renderProbe();
       });
       $("btn-rs-cfg").addEventListener("click", () => {
-        toast("Настройка пресетов: Зима ≤ +3°C (скорость 1) / Лето ≥ +4°C (A/C, скорость 1)");
+        state.rsDlgOpen = true;
+        renderProbe();
+      });
+      $("btn-rs-close").addEventListener("click", () => {
+        state.rsDlgOpen = false;
+        renderProbe();
+      });
+      document.querySelectorAll(".rs-delay-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.rsDelay = Number(b.dataset.rsDelay);
+          renderProbe();
+        });
+      });
+      $("btn-rs-test-winter").addEventListener("click", () => {
+        state.fdefOn = true;
+        state.wind = 1;
+        state.rdefOn = true;
+        state.heat = { FL: 3, FR: 3 };
+        state.driverTemp = 23.0;
+        state.passTemp = 23.0;
+        state.rsModalSeason = "winter";
+        state.rsModalState = "done";
+        toast("Пресет «Зима» применён: лобовое + скорость 1, зад+зеркала, сиденья 3/3");
+        render();
+      });
+      $("btn-rs-test-summer").addEventListener("click", () => {
+        state.fdefOn = false;
+        state.rdefOn = false;
+        state.heat = { FL: 0, FR: 0 };
+        state.acOn = true;
+        state.windModeIdx = 1;
+        state.wind = 1;
+        state.driverTemp = 21.0;
+        state.passTemp = 21.0;
+        state.rsModalSeason = "summer";
+        state.rsModalState = "done";
+        toast("Пресет «Лето» применён: A/C ВКЛ, стекло+ноги, скорость 1, подогревы ВЫКЛ");
+        render();
       });
       $("probe-light-card").addEventListener("click", () => {
         const dayTheme = state.dayStyle === "light" ? "light" : "day";
@@ -1827,6 +1952,10 @@
         if (qp.has("wiper")) state.wiperServiceOn = qp.get("wiper") === "1";
         if (qp.has("esp")) state.espOn = qp.get("esp") === "1";
         if (qp.has("rs")) state.rsEnabled = qp.get("rs") === "1";
+        if (qp.get("rsdlg") === "1") state.rsDlgOpen = true;
+        if (qp.has("rsstate")) state.rsModalState = qp.get("rsstate");
+        if (qp.has("rsseason")) state.rsModalSeason = qp.get("rsseason");
+        if (qp.has("rsdelay")) state.rsDelay = Number(qp.get("rsdelay"));
         const badgeTxt = qp.get("badge");
         if (badgeTxt) {
           $("capture-badge-text").textContent = badgeTxt;
