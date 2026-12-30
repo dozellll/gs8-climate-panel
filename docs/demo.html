@@ -658,7 +658,7 @@
             <div class="min-w-0 flex items-center gap-2.5">
               <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8] font-bold text-xs shrink-0">GS8</div>
               <div class="min-w-0">
-                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v1.8.1</div>
+                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v1.9.0</div>
                 <div class="text-[11.5px] text-[#94A3B8] truncate">GL 2024 • Поверх Android Auto • Настройки и датчики</div>
               </div>
             </div>
@@ -854,14 +854,24 @@
                 <div id="probe-seat-pills" class="flex flex-wrap items-center gap-1"></div>
               </div>
 
-              <!-- Quick car functions (v1.8.0: Wiper service + ESP ON/OFF) -->
-              <div class="space-y-1.5 pt-0.5">
+              <!-- Quick car functions (v1.8.0: Wiper service + ESP ON/OFF) + Key-fob remote start (v1.9.0) -->
+              <div class="space-y-1.5">
                 <div class="text-[#38BDF8] font-semibold text-xs">Быстрые функции авто</div>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="btn-wiper-service" class="ov-btn h-9 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">Дворники: Сервис</button>
-                  <button type="button" id="btn-esp-toggle" class="ov-btn h-9 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">ESP: ВКЛ</button>
+                  <button type="button" id="btn-wiper-service" class="ov-btn h-8 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">Дворники: Сервис</button>
+                  <button type="button" id="btn-esp-toggle" class="ov-btn h-8 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">ESP: ВКЛ</button>
                 </div>
-                <div class="text-[10.5px] text-[#94A3B8]">Дворники переводятся в сервис на стоящем авто • ESP включается после перезапуска</div>
+                <div class="text-[10px] text-[#94A3B8]">Дворники переводятся в сервис на стоящем авто • ESP включается после перезапуска</div>
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] px-2.5 py-1.5 space-y-0.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11.5px] font-semibold text-[#F1F5F9] truncate">Автозапуск с ключа</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" id="btn-rs-toggle" class="ov-btn px-2 py-0.5 rounded-md border text-[10.5px] font-semibold">ВЫКЛ</button>
+                      <button type="button" id="btn-rs-cfg" class="ov-btn px-2 py-0.5 rounded-md border border-[#334155] bg-[#1F2937] text-[#94A3B8] text-[10.5px] font-medium">Настроить</button>
+                    </div>
+                  </div>
+                  <div id="rs-summary" class="text-[10px] text-[#94A3B8] truncate">Зима ≤ +3°C • Лето ≥ +4°C • Задержка 30 с</div>
+                </div>
               </div>
             </div>
           </div>
@@ -949,6 +959,7 @@
         wifiNet: "iPhone",
         wiperServiceOn: false,
         espOn: true,
+        rsEnabled: false,
         otaState: "idle",
         otaPct: 0,
         rpm: 1420,
@@ -1112,6 +1123,15 @@
         espBtn.style.borderColor = state.espOn ? okBd : warnBd;
         espBtn.style.color = state.espOn ? okCol : warnCol;
 
+        const rsBtn = $("btn-rs-toggle");
+        rsBtn.textContent = state.rsEnabled ? "ВКЛ" : "ВЫКЛ";
+        rsBtn.style.backgroundColor = state.rsEnabled ? okBg : cBg;
+        rsBtn.style.borderColor = state.rsEnabled ? okBd : cBd;
+        rsBtn.style.color = state.rsEnabled ? okCol : "#94A3B8";
+        $("rs-summary").textContent = state.rsEnabled
+          ? "Зима ≤ +3°C • Лето ≥ +4°C • Задержка 30 с • 08:15 Зима (-5.0°C)"
+          : "Зима ≤ +3°C • Лето ≥ +4°C • Задержка 30 с";
+
         const fmtRpm = String(state.rpm).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
         $("s-rpm").textContent = fmtRpm;
         $("s-volt").textContent = state.rpm > 300 ? "14.0 В • Заряд" : "12.6 В • 89%";
@@ -1163,17 +1183,17 @@
           otaStatus.textContent = "Проверка latest.json на GitHub…";
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "found") {
-          otaBtn.textContent = "Скачать v1.8.2";
+          otaBtn.textContent = "Скачать v1.9.1";
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = "Доступна v1.8.2 — нажмите для загрузки";
+          otaStatus.textContent = "Доступна v1.9.1 — нажмите для загрузки";
           otaStatus.style.color = okCol;
         } else if (state.otaState === "dl") {
           otaBtn.textContent = `Загрузка ${state.otaPct}%`;
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = `Загрузка v1.8.2: ${state.otaPct}%…`;
+          otaStatus.textContent = `Загрузка v1.9.1: ${state.otaPct}%…`;
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "ok") {
-          otaBtn.textContent = "Установить v1.8.2";
+          otaBtn.textContent = "Установить v1.9.1";
           otaStatus.classList.remove("hidden");
           otaStatus.textContent = "SHA-256 OK — готов к установке поверх";
           otaStatus.style.color = okCol;
@@ -1483,6 +1503,14 @@
         state.espOn = !state.espOn;
         toast(state.espOn ? "ESP включён" : "ESP выключен (TCS/VDC OFF)");
         renderProbe();
+      });
+      $("btn-rs-toggle").addEventListener("click", () => {
+        state.rsEnabled = !state.rsEnabled;
+        toast(state.rsEnabled ? "Автозапуск с ключа: ВКЛ (Зима ≤ +3°C / Лето ≥ +4°C)" : "Автозапуск с ключа: ВЫКЛ");
+        renderProbe();
+      });
+      $("btn-rs-cfg").addEventListener("click", () => {
+        toast("Настройка пресетов: Зима ≤ +3°C (скорость 1) / Лето ≥ +4°C (A/C, скорость 1)");
       });
       $("probe-light-card").addEventListener("click", () => {
         const dayTheme = state.dayStyle === "light" ? "light" : "day";
@@ -1798,6 +1826,7 @@
         if (qp.has("spd")) state.speed = Number(qp.get("spd"));
         if (qp.has("wiper")) state.wiperServiceOn = qp.get("wiper") === "1";
         if (qp.has("esp")) state.espOn = qp.get("esp") === "1";
+        if (qp.has("rs")) state.rsEnabled = qp.get("rs") === "1";
         const badgeTxt = qp.get("badge");
         if (badgeTxt) {
           $("capture-badge-text").textContent = badgeTxt;

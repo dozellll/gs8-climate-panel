@@ -1,7 +1,7 @@
 {
-  "versionCode": 19,
-  "versionName": "1.8.1",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.8.1-release.apk",
-  "sha256": "16316af3ca6ddcebc309e9da98d82b5bf3ae41cc8524be8e79f8246e8c5cfeb5",
-  "notes": "Улучшения стабильности и сервисных утилит"
+  "versionCode": 20,
+  "versionName": "1.9.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v1.9.0-release.apk",
+  "sha256": "0fede58ad37fb077ccbd7cbe94c0bf187a0949f0191318faed4d15d0004d4fe4",
+  "notes": "Автозапуск с ключа (Зима ≤ +3°C / Лето ≥ +4°C, задержка 30 с, скорость 1), автоперезапуск после OTA и выхода из сна"
 }
