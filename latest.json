@@ -1,7 +1,7 @@
 {
-  "versionCode": 29,
-  "versionName": "2.2.0",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.0-release.apk",
-  "sha256": "f09a96dde4a9c88c0ee938e40e574fdffc9651a3cf3b5f8033af7e64dea8432d",
-  "notes": "Отдельный перетаскиваемый мини-виджет поверх Android Auto (текущая передача D1–D8 и мгновенный расход л/ч или л/100) с выключателем в настройках и обновлением каждые 0.8 с"
+  "versionCode": 30,
+  "versionName": "2.2.1",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.1-release.apk",
+  "sha256": "4bb668fcdc113533b22dc75c0b5f7a4eb91d19d9485e811a8f7b58680d20a648",
+  "notes": "Ручной вызов окна передних парктроников: тапом по плитке передачи D1–D8 либо отдельной перетаскиваемой кнопкой P))) поверх Android Auto (включается в настройках)"
 }
