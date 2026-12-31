@@ -1,7 +1,7 @@
 {
-  "versionCode": 23,
-  "versionName": "2.0.1",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.0.1-release.apk",
-  "sha256": "799e32c572f3c9da83aae5e4347105bb17bb70df9489955d5a421e54f3144d10",
-  "notes": "Добавлено окно «Проба CAN» (живой просмотр передач 0x338, передних парктроников 0x347, мгновенного расхода 0x352 и TPMS) с записью пиков"
+  "versionCode": 24,
+  "versionName": "2.1.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.0-release.apk",
+  "sha256": "a9f183ea95b444f2daa696b0d4a96fc88a5a17ab22a81aa010617bc34ad9ebed",
+  "notes": "Авто-радар передних парктроников (FL/FR в см) поверх Android Auto, блок TPMS (давление + °C 4 шин), обновлённая проба CAN (892/896 и калибровка расхода s1539)"
 }

@@ -1,10 +1,10 @@
-# GS8 Климат-панель v2.0.1
+# GS8 Климат-панель v2.1.0
 
 Компактная нативная панель управления климатом, подогревами и базовой телеметрией **прямо поверх Android Auto** для **GAC GS8 II (комплектация GL 2024)**.
 
 Больше не нужно выходить из навигатора в штатное приложение GAC, чтобы включить подогрев сидений, обогрев лобового стекла, поменять температуру или переключить поток воздуха.
 
-> **Скачать APK (v2.0.1, Android 9 / API 28):** [`apk/gs8-climate-bar-v2.0.1-release.apk`](apk/gs8-climate-bar-v2.0.1-release.apk)  
+> **Скачать APK (v2.1.0, Android 9 / API 28):** [`apk/gs8-climate-bar-v2.1.0-release.apk`](apk/gs8-climate-bar-v2.1.0-release.apk)  
 > **Подробная инструкция установки на ГУ (с фото):** [`INSTALL.md`](INSTALL.md)  
 > **Интерактивное демо в браузере:** [`docs/demo.html`](docs/demo.html) (скачайте и откройте локально в любом браузере)
 
@@ -16,7 +16,7 @@
 ## Превью экранов и анимаций
 
 <p align="center">
-  <img src="docs/img/render-showcase.gif" alt="GS8 Климат-панель v2.0.1 — превью всех экранов и анимаций" width="820" />
+  <img src="docs/img/render-showcase.gif" alt="GS8 Климат-панель v2.1.0 — превью всех экранов и анимаций" width="820" />
 </p>
 
 | Тёмная тема поверх Android Auto | Светлая дневная тема |
@@ -59,7 +59,11 @@
   - В настройках добавлена кнопка **«Проверить обновления»** — в фоне в сеть не ходит, скачивает манифест `latest.json` с GitHub, проверяет `SHA-256` и запускает штатный установщик Android 9 поверх текущей версии (без ноутбука и без ADB).
 - **Управление Wi-Fi в настройках (`v1.7.0` / фикс `v1.8.0`):**
   - В карточке **Wi-Fi** можно включать/выключать Wi-Fi, подключаться к сохранённым сетям (iPhone, Samsung и др.) в 1 тап и переходить к «Все сети». В `v1.8.0` кнопка **`Включить`** автоматически пытается погасить хотспот AA и, если прошивка ГУ блокирует переключение, сразу открывает системный экран Wi-Fi; при выключении Wi-Fi пытается поднять хотспот AA обратно.
-- **Новое в `v2.0.1` — «Проба CAN»:** кнопка в заголовке датчиков открывает живой просмотр `0x338` (передачи `1..8`), `0x347/0x343` (передние и задние парктроники), `0x352/0x336` (мгновенный расход `s1541` и счётчик `s1539`) и `0x33a` (TPMS давление/температура) с записью пиков за поездку.
+- **Новое в `v2.1.0` — Авто-радар передних парктроников + TPMS:**
+  - Всплывающий **радар переднего бампера** поверх Android Auto (`FL=sig 136`, `FR=sig 135`, реальные см): сам появляется на малой скорости (не `P` и не `R`) при препятствии `< 150 см`, рисует 4 цветные дуги (`зелёный → жёлтый → оранжевый → красный`) и точное расстояние в сантиметрах, исчезает сам или по 1 тапу; в настройках есть переключатель и кнопка **`Тест`**.
+  - **Полоса TPMS** в настройках: давление (`бар`) и температура (`°C`) всех 4 колёс (`CAN 0x33a`, подсветка низкого давления `< 2.10` / `< 1.85 бар`).
+  - Обновлённая **«Проба CAN»**: добавлен трекинг `SEEN` для `185 / 892 / 896` (и отдельно в движении `> 5 км/ч`) плюс калибровка счётчика топлива `Δs1539 / Δкм`.
+- **«Проба CAN» (`v2.0.1`):** кнопка в заголовке датчиков открывает живой просмотр `0x338` (передачи `1..8`), `0x347/0x343` (передние и задние парктроники), `0x352/0x336` (мгновенный расход `s1541` и счётчик `s1539`) и `0x33a` (TPMS давление/температура) с записью пиков за поездку.
 - **5 стилей шторки на выбор в настройках (`v2.0.0`, свободная иконка без изменений):**
   - В разделе **«Стиль шторки»** можно переключаться на лету между 5 вариантами оформления (все поддерживают темы **По фарам / День / Ночь** и светлый дневной стиль):
     1. **Классика** — привычная широкая шторка с передним и задним климатом рядом.
@@ -90,17 +94,17 @@
 
 ### Вариант 1: Через ADB (с Windows-ноутбука)
 ```powershell
-adb install -r gs8-climate-bar-v2.0.1-release.apk
+adb install -r gs8-climate-bar-v2.1.0-release.apk
 ```
 > **Если ранее стояла тестовая (debug) версия `v1.1–v1.3`:** из-за перехода на постоянный Release-ключ нужно один раз выполнить:
 > ```powershell
 > adb uninstall com.gs8tools.climate
-> adb install -r gs8-climate-bar-v2.0.1-release.apk
+> adb install -r gs8-climate-bar-v2.1.0-release.apk
 > ```
 > Дальнейшие релизы (`v1.5+`) будут обновляться поверх без удаления.
 
 ### Вариант 2: С флешки / через файловый менеджер на ГУ
-1. Скопируйте [`gs8-climate-bar-v2.0.1-release.apk`](apk/gs8-climate-bar-v2.0.1-release.apk) на флешку или скачайте прямо на ГУ.
+1. Скопируйте [`gs8-climate-bar-v2.1.0-release.apk`](apk/gs8-climate-bar-v2.1.0-release.apk) на флешку или скачайте прямо на ГУ.
 2. При необходимости удалите старую debug-версию (`v1.1–v1.3`).
 3. Установите APK обычным способом (`/system` не изменяется).
 
@@ -123,4 +127,4 @@ adb install -r gs8-climate-bar-v2.0.1-release.apk
 
 ## English Summary
 
-**GS8 Climate Panel v2.0.1** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units featuring **5 selectable expanded-sheet designs** (Classic, Bottom Dock, Cockpit Glass with interactive cabin silhouette, Left Driver Blade, Sport Telemetry HUD) while keeping the free-floating draggable icon unchanged. Provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, quick car toggles (Wiper Service Mode via `CarSettingsManager`, ESP ON/OFF via `CarDriveManager`), opt-in **Key-fob Remote Start presets** (30s alternator delay; **Winter `≤ +3°C`**: windshield defroster at fan speed `1`, rear+mirrors, both front seats; **Summer `≥ +4°C`**: `A/C ON`, windshield+foot, fan speed `1`, all heaters OFF), smart 12V battery status (`getBatteryVoltage` + `getLowBatteryWarningLevel`), and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, trip + avg consumption, odometer, current trip distance from `sig=1548`; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`) via `CarLightManager`. Includes Dark, Light, and auto-dimmed Night themes, enlarged `+2 sp` fonts, smooth 60 FPS animations immune to `ro.aosp.animation=0`, Wi-Fi OTA updater, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`). **Disclaimer:** Provided strictly "AS IS" without warranty of any kind; the author assumes zero liability for any damages, malfunctions, or consequences — install and use entirely at your own risk.
+**GS8 Climate Panel v2.1.0** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units featuring **5 selectable expanded-sheet designs** (Classic, Bottom Dock, Cockpit Glass with interactive cabin silhouette, Left Driver Blade, Sport Telemetry HUD) while keeping the free-floating draggable icon unchanged. Provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, quick car toggles (Wiper Service Mode via `CarSettingsManager`, ESP ON/OFF via `CarDriveManager`), opt-in **Key-fob Remote Start presets** (30s alternator delay; **Winter `≤ +3°C`**: windshield defroster at fan speed `1`, rear+mirrors, both front seats; **Summer `≥ +4°C`**: `A/C ON`, windshield+foot, fan speed `1`, all heaters OFF), smart 12V battery status (`getBatteryVoltage` + `getLowBatteryWarningLevel`), and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, trip + avg consumption, odometer, current trip distance from `sig=1548`; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`) via `CarLightManager`. Includes Dark, Light, and auto-dimmed Night themes, enlarged `+2 sp` fonts, smooth 60 FPS animations immune to `ro.aosp.animation=0`, Wi-Fi OTA updater, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`). **Disclaimer:** Provided strictly "AS IS" without warranty of any kind; the author assumes zero liability for any damages, malfunctions, or consequences — install and use entirely at your own risk.
