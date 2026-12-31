@@ -1,7 +1,7 @@
 {
-  "versionCode": 25,
-  "versionName": "2.1.1",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.1-release.apk",
-  "sha256": "e491fa06a2eba5cc883342255550a953eb68ac4bdc5f046114319485ee24dcea",
-  "notes": "Живая передача 8AT (D1–D8) во всех стилях и настройках, шины TPMS в кПа сеткой 2×2 (Пер Л / Пер П / Зад Л / Зад П), анализатор счётчика s914 в пробе CAN для точного мгновенного расхода"
+  "versionCode": 26,
+  "versionName": "2.1.2",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.2-release.apk",
+  "sha256": "589ffae3f77390b57dd5fb9b23e7cd618f0e7a2a949bc09c6b7aba8836dd7fe0",
+  "notes": "Настоящий мгновенный расход топлива (л/ч на месте, л/100 км в движении) по счётчику впрыска s914 (0x336) во всех 5 стилях шторки и настройках, сверка ср(914) в пробе CAN"
 }
