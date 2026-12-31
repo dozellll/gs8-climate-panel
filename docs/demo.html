@@ -360,10 +360,10 @@
           <!-- Left Android Auto rail -->
           <aside id="aa-rail" class="relative z-10 w-[52px] sm:w-[58px] shrink-0 bg-[#0b0e14] border-r border-white/5 flex flex-col items-center justify-between pt-2.5 pb-2.5 transition-all duration-200">
             <div class="flex flex-col items-center gap-0.5 text-[#e2e8f0]">
-              <span class="text-xs font-semibold tabular-nums leading-none">23:36</span>
-              <span class="text-[10px] text-[#64748b] leading-none">5G • ●</span>
+              <span class="text-xs font-semibold tabular-nums leading-none">15:31</span>
+              <span class="text-[10px] text-[#64748b] leading-none">LTE • ●</span>
             </div>
-            <div class="flex flex-col items-center gap-2.5">
+            <div id="aa-rail-apps" class="flex flex-col items-center gap-2 transition-all duration-200">
               <div class="w-8 h-8 rounded-lg bg-[#1d293b] flex items-center justify-center text-[#38bdf8]">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
               </div>
@@ -442,6 +442,38 @@
           </div>
         </div>
 
+        <!-- Draggable Mini-Widget (Gear + Instant Fuel) for AA left rail (v2.2.0) -->
+        <div id="mini-tel-widget" class="ov-surface absolute top-[44px] left-[7px] z-[24] flex flex-col items-center gap-1.5 w-[44px]" title="Виджет КПП и мгновенного расхода (в APK перетаскивается)">
+          <div id="mini-gear-box" class="w-11 h-9 rounded-xl border shadow-lg flex items-center justify-center">
+            <span id="mini-gear-val" class="text-[14px] font-bold leading-none tabular-nums">D4</span>
+          </div>
+          <div id="mini-fuel-box" class="w-11 h-10 rounded-xl border shadow-lg flex flex-col items-center justify-center">
+            <span id="mini-fuel-val" class="text-[12.5px] font-bold leading-none tabular-nums">8.4</span>
+            <span id="mini-fuel-unit" class="text-[8.5px] font-medium leading-none mt-0.5">л/100</span>
+          </div>
+        </div>
+
+        <!-- Front Parking Radar Popup over AA (v2.1.4 post-R mode) -->
+        <div id="front-radar-popup" class="hidden ov-surface ov-btn absolute top-2.5 right-2.5 z-[26] w-[212px] rounded-2xl border p-2.5 shadow-2xl cursor-pointer" title="Тап — скрыть до следующего препятствия">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-bold tracking-wide text-[#38BDF8]">ПЕРЕДНИЙ ПАРКТРОНИК</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#38BDF8]/15 text-[#7DD3FC] text-[8.5px] font-semibold">После R</span>
+          </div>
+          <svg id="radar-svg" viewBox="0 0 192 132" class="w-full h-[132px]" aria-hidden="true">
+            <text id="radar-fl-txt" x="34" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#F97316">55 см</text>
+            <text x="34" y="30" text-anchor="middle" font-size="9" font-weight="600" fill="#94A3B8">FL</text>
+            <text id="radar-fr-txt" x="158" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#EF4444">28 см</text>
+            <text x="158" y="30" text-anchor="middle" font-size="9" font-weight="600" fill="#94A3B8">FR</text>
+            <path d="M56 130 L56 90 Q56 72 78 70 L114 70 Q136 72 136 90 L136 130 Z" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <path d="M67 104 Q96 98 125 104 L130 126 L62 126 Z" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+            <rect x="68" y="79" width="16" height="5" rx="2" fill="#38BDF8" opacity="0.65"/>
+            <rect x="108" y="79" width="16" height="5" rx="2" fill="#38BDF8" opacity="0.65"/>
+            <g id="radar-arcs-fl"></g>
+            <g id="radar-arcs-fr"></g>
+          </svg>
+          <div class="text-[9px] text-center text-[#94A3B8] mt-0.5">Скроется при ≥ 15 км/ч, в P/R или по тапу</div>
+        </div>
+
         <!-- ===================== GS8 CORNER FAB (Mode 1) ===================== -->
         <button type="button" id="view-fab" class="hidden ov-surface ov-btn absolute bottom-2 left-2 z-[25] w-11 h-11 rounded-2xl border shadow-xl items-center justify-center" title="Открыть панель климата (в APK кнопку можно перетаскивать)">
           <svg id="fab-fan-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
@@ -459,7 +491,7 @@
           <div id="view-sheet" class="pointer-events-auto ov-surface w-full max-w-[716px] rounded-2xl border p-2 shadow-2xl space-y-1.5">
             <!-- Subtle telemetry micro-strip -->
             <div id="sheet-telemetry" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-[11px] tabular-nums leading-none pb-0.5">
-              <span>АКБ 14.0 В</span><span>•</span><span>ОЖ 86°</span><span>•</span><span>Улица -1.5°C</span><span>•</span><span>Топливо 52%</span><span>•</span><span>8.6 л/100</span>
+              <span>КПП D4</span><span>•</span><span>АКБ 14.0 В</span><span>•</span><span>ОЖ 86°</span><span>•</span><span>Улица -1.5°C</span><span>•</span><span>Топливо 52%</span><span>•</span><span>8.4 л/100</span>
             </div>
 
             <!-- Row 1: Collapse (left, closer to driver) | All heaters (identical 12px font & 17px icons) -->
@@ -658,7 +690,7 @@
             <div class="min-w-0 flex items-center gap-2.5">
               <div class="w-7 h-7 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8] font-bold text-xs shrink-0">GS8</div>
               <div class="min-w-0">
-                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v2.1.0</div>
+                <div class="text-sm font-semibold text-[#F1F5F9] leading-tight">GS8 Климат-панель v2.2.0</div>
                 <div class="text-[11.5px] text-[#94A3B8] truncate">GL 2024 • Поверх Android Auto • Настройки и датчики</div>
               </div>
             </div>
@@ -693,10 +725,25 @@
                   </div>
                 </div>
 
-                <div class="space-y-1 pt-1 border-t border-[#263242] text-[11px]">
+                <div class="space-y-1 text-[11px]">
+                  <div class="text-[#94A3B8] font-medium">Стиль шторки</div>
+                  <div class="grid grid-cols-5 gap-1" role="group" aria-label="Стиль шторки">
+                    <button type="button" data-sheet-style="classic" class="sheet-style-btn ov-btn py-1 rounded-lg border text-[9.5px] font-medium text-center truncate">Классика</button>
+                    <button type="button" data-sheet-style="dock" class="sheet-style-btn ov-btn py-1 rounded-lg border text-[9.5px] font-medium text-center truncate">Док</button>
+                    <button type="button" data-sheet-style="cockpit" class="sheet-style-btn ov-btn py-1 rounded-lg border text-[9.5px] font-medium text-center truncate">Кокпит</button>
+                    <button type="button" data-sheet-style="blade" class="sheet-style-btn ov-btn py-1 rounded-lg border text-[9.5px] font-medium text-center truncate">Крыло</button>
+                    <button type="button" data-sheet-style="hud" class="sheet-style-btn ov-btn py-1 rounded-lg border text-[9.5px] font-medium text-center truncate">HUD</button>
+                  </div>
+                </div>
+
+                <div class="space-y-0.5 pt-1 border-t border-[#263242] text-[10.5px]">
                   <label class="flex items-center gap-1.5 cursor-pointer">
                     <input type="checkbox" id="chk-telemetry" checked class="accent-[#38BDF8]" />
                     <span>Полоска телеметрии в шторке</span>
+                  </label>
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chk-mini-telemetry" checked class="accent-[#38BDF8]" />
+                    <span>Виджет КПП и расхода на экране</span>
                   </label>
                   <label class="flex items-center gap-1.5 cursor-pointer">
                     <input type="checkbox" id="chk-autostart" checked class="accent-[#38BDF8]" />
@@ -805,8 +852,8 @@
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6.5 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 2.5-6 0 2 1.5 3 2.5 3s1-2 0-8z"/></svg>
                   </div>
                   <div class="min-w-0 leading-tight">
-                    <div class="text-[10.5px] text-[#94A3B8]">Расход (л/100)</div>
-                    <div id="s-cons" class="text-[12.5px] font-semibold text-[#F1F5F9] tabular-nums truncate">8.6 • 10.1</div>
+                    <div class="text-[10.5px] text-[#94A3B8]">Расход</div>
+                    <div id="s-cons" class="text-[12px] font-semibold text-[#F1F5F9] tabular-nums truncate">8.4 л/100 • ср 9.3</div>
                   </div>
                 </div>
                 <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-2 flex items-center gap-2">
@@ -848,29 +895,40 @@
                 </div>
               </div>
 
-              <!-- Visual 4-seat + defrost status strip -->
-              <div class="rounded-xl bg-[#0D131D] border border-[#223044] px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
-                <span class="text-[#94A3B8]">Подогревы:</span>
-                <div id="probe-seat-pills" class="flex flex-wrap items-center gap-1"></div>
+              <!-- TPMS 4-wheel kPa 2x2 axle grid (v2.1.1+) -->
+              <div class="rounded-xl bg-[#0D131D] border border-[#223044] px-2.5 py-1.5 space-y-1 text-[10.5px]">
+                <div class="text-[#94A3B8] font-medium">Шины (кПа)</div>
+                <div class="grid grid-cols-2 gap-1 tabular-nums">
+                  <div class="rounded-md border border-[#223044] px-2 py-0.5 text-center text-[#E2E8F0] font-medium">Пер Л: 253 кПа · 7°</div>
+                  <div class="rounded-md border border-[#223044] px-2 py-0.5 text-center text-[#E2E8F0] font-medium">Пер П: 253 кПа · 6°</div>
+                  <div class="rounded-md border border-[#223044] px-2 py-0.5 text-center text-[#E2E8F0] font-medium">Зад Л: 258 кПа · 8°</div>
+                  <div class="rounded-md border border-[#223044] px-2 py-0.5 text-center text-[#E2E8F0] font-medium">Зад П: 255 кПа · 8°</div>
+                </div>
               </div>
 
-              <!-- Quick car functions (v1.8.0: Wiper service + ESP ON/OFF) + Key-fob remote start (v1.9.0) -->
-              <div class="space-y-1.5">
+              <!-- Quick car functions + Front radar (v2.1.4) + Key-fob remote start (v2.1.3) -->
+              <div class="space-y-1">
                 <div class="text-[#38BDF8] font-semibold text-xs">Быстрые функции авто</div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="btn-wiper-service" class="ov-btn h-8 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">Дворники: Сервис</button>
-                  <button type="button" id="btn-esp-toggle" class="ov-btn h-8 px-3 rounded-xl border text-[12px] font-semibold text-center truncate">ESP: ВКЛ</button>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" id="btn-wiper-service" class="ov-btn h-7 px-2.5 rounded-xl border text-[11.5px] font-semibold text-center truncate">Дворники: Сервис</button>
+                  <button type="button" id="btn-esp-toggle" class="ov-btn h-7 px-2.5 rounded-xl border text-[11.5px] font-semibold text-center truncate">ESP: ВКЛ</button>
                 </div>
-                <div class="text-[10px] text-[#94A3B8]">Дворники переводятся в сервис на стоящем авто • ESP включается после перезапуска</div>
-                <div class="rounded-xl bg-[#0D131D] border border-[#223044] px-2.5 py-1.5 space-y-0.5">
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] px-2.5 py-1 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold text-[#F1F5F9] truncate">Передний парктроник</div>
+                    <div class="text-[9.5px] text-[#94A3B8] truncate">После R (&lt; 15 км/ч) и при препятствии • FL: — • FR: —</div>
+                  </div>
+                  <button type="button" id="btn-radar-toggle" class="ov-btn px-2 py-0.5 rounded-md border text-[10.5px] font-semibold shrink-0">ВКЛ</button>
+                </div>
+                <div class="rounded-xl bg-[#0D131D] border border-[#223044] px-2.5 py-1 space-y-0.5">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11.5px] font-semibold text-[#F1F5F9] truncate">Автозапуск с ключа</span>
+                    <span class="text-[11px] font-semibold text-[#F1F5F9] truncate">Автозапуск с ключа</span>
                     <div class="flex items-center gap-1 shrink-0">
                       <button type="button" id="btn-rs-toggle" class="ov-btn px-2 py-0.5 rounded-md border text-[10.5px] font-semibold">ВЫКЛ</button>
                       <button type="button" id="btn-rs-cfg" class="ov-btn px-2 py-0.5 rounded-md border border-[#334155] bg-[#1F2937] text-[#94A3B8] text-[10.5px] font-medium">Настроить</button>
                     </div>
                   </div>
-                  <div id="rs-summary" class="text-[10px] text-[#94A3B8] truncate">Зима ≤ +3°C • Лето ≥ +4°C • Задержка 30 с</div>
+                  <div id="rs-summary" class="text-[9.5px] text-[#94A3B8] truncate">Зима ≤ +3°C • Лето ≥ +4°C • Задержка 30 с</div>
                 </div>
               </div>
             </div>
@@ -889,7 +947,7 @@
 
               <div id="rs-modal-status" class="rounded-xl bg-[#0D131D] border border-[#223044] px-3 py-2 text-[11.5px] leading-snug text-[#F1F5F9] font-mono whitespace-pre-line"></div>
 
-              <div class="text-[11px] text-[#94A3B8]">Срабатывает 1 раз после запуска мотора в P (скорость 0), если за время задержки не открывалась дверь и не переключалась КПП.</div>
+              <div class="text-[11px] text-[#94A3B8]">Срабатывает 1 раз после запуска мотора в P (скорость 0). Отменяется при открытии двери, переключении КПП, нажатии на газ или касании экрана/шторки.</div>
 
               <div class="space-y-1">
                 <div class="text-[11.5px] text-[#94A3B8]">Задержка после запуска (для прогрева генератора)</div>
@@ -917,7 +975,6 @@
                       <span class="px-2 py-0.5 rounded-md bg-[#F59E0B]/15 border border-[#F59E0B]/40 text-[#F59E0B] font-medium">✓ Зад. стекло + Зеркала</span>
                     </div>
                   </div>
-                  <button type="button" id="btn-rs-test-winter" class="ov-btn h-9 w-full rounded-lg bg-[#1F2937] border border-[#F59E0B]/70 text-[#F59E0B] text-xs font-semibold">Тест Зима</button>
                 </div>
 
                 <div class="rounded-xl bg-[#0D131D] border border-[#223044] p-3 flex flex-col justify-between gap-2">
@@ -934,7 +991,6 @@
                       <span class="px-2 py-0.5 rounded-md bg-[#1F2937] border border-[#334155] text-[#CBD5E1] font-medium">✓ Все подогревы ВЫКЛ</span>
                     </div>
                   </div>
-                  <button type="button" id="btn-rs-test-summer" class="ov-btn h-9 w-full rounded-lg bg-[#1F2937] border border-[#34D399]/70 text-[#34D399] text-xs font-semibold">Тест Лето</button>
                 </div>
               </div>
             </div>
@@ -1019,6 +1075,15 @@
         dayAlpha: 95,
         nightAlpha: 80,
         showTelemetry: true,
+        showMiniTelemetry: true,
+        sheetStyle: "classic",
+        frontRadarEnabled: true,
+        radarVisible: false,
+        radarFL: 55,
+        radarFR: 28,
+        gearOverride: "",
+        instOverride: "",
+        instUnitOverride: "",
         wifiOn: true,
         wifiNet: "iPhone",
         wiperServiceOn: false,
@@ -1110,6 +1175,7 @@
         $("probe-day-pct").textContent = `${state.dayAlpha}%`;
         $("probe-night-pct").textContent = `${state.nightAlpha}%`;
         $("chk-telemetry").checked = state.showTelemetry;
+        $("chk-mini-telemetry").checked = state.showMiniTelemetry;
         $("chk-autostart").checked = state.autoStart;
 
         const pBtn = $("btn-panel-active");
@@ -1134,6 +1200,13 @@
           b.style.color = active ? (isLight ? "#0284C7" : "#7DD3FC") : (isLight ? "#475569" : "#94A3B8");
         }
 
+        document.querySelectorAll(".sheet-style-btn").forEach((b) => {
+          const active = state.sheetStyle === b.dataset.sheetStyle;
+          b.style.backgroundColor = active ? (isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(56, 189, 248, 0.18)") : (isLight ? "#F1F5F9" : "#1F2937");
+          b.style.borderColor = active ? (isLight ? "#0284C7" : "#38BDF8") : (isLight ? "#CBD5E1" : "#2D3B4E");
+          b.style.color = active ? (isLight ? "#0284C7" : "#7DD3FC") : (isLight ? "#475569" : "#94A3B8");
+        });
+
         const isNight = state.theme === "night";
         $("probe-sun-svg").classList.toggle("hidden", isNight);
         $("probe-moon-svg").classList.toggle("hidden", !isNight);
@@ -1142,31 +1215,6 @@
         box.style.color = isNight ? "#93C5FD" : (isLight ? "#D97706" : "#FBBF24");
         box.style.borderColor = isNight ? "rgba(147,197,253,0.3)" : (isLight ? "rgba(217,119,6,0.35)" : "rgba(251,191,36,0.3)");
         box.style.backgroundColor = isNight ? "rgba(59,130,246,0.14)" : (isLight ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.14)");
-
-        const pillsHost = $("probe-seat-pills");
-        pillsHost.textContent = "";
-        const items = [
-          ["Вод", state.heat.FL],
-          ["Пас", state.heat.FR],
-          ["Лоб", state.fdefOn ? 1 : 0],
-          ["Зад", state.rdefOn ? 1 : 0]
-        ];
-        for (const [label, h] of items) {
-          const sp = document.createElement("span");
-          sp.className = "px-1.5 py-0.5 rounded-md border text-[11px] tabular-nums";
-          if (h > 0) {
-            sp.textContent = (label !== "Лоб" && label !== "Зад") ? `${label}:${h}` : label;
-            sp.style.color = isLight ? "#D97706" : "#F59E0B";
-            sp.style.borderColor = isLight ? "rgba(217,119,6,0.45)" : "rgba(245,158,11,0.45)";
-            sp.style.backgroundColor = isLight ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.14)";
-          } else {
-            sp.textContent = label;
-            sp.style.color = isLight ? "#64748B" : "#64748B";
-            sp.style.borderColor = isLight ? "#CBD5E1" : "#223044";
-            sp.style.backgroundColor = "transparent";
-          }
-          pillsHost.appendChild(sp);
-        }
 
         const warnCol = isLight ? "#D97706" : "#F59E0B";
         const warnBg = isLight ? "rgba(217,119,6,0.12)" : "rgba(245,158,11,0.15)";
@@ -1190,6 +1238,12 @@
         espBtn.style.backgroundColor = state.espOn ? okBg : warnBg;
         espBtn.style.borderColor = state.espOn ? okBd : warnBd;
         espBtn.style.color = state.espOn ? okCol : warnCol;
+
+        const radarBtn = $("btn-radar-toggle");
+        radarBtn.textContent = state.frontRadarEnabled ? "ВКЛ" : "ВЫКЛ";
+        radarBtn.style.backgroundColor = state.frontRadarEnabled ? okBg : cBg;
+        radarBtn.style.borderColor = state.frontRadarEnabled ? okBd : cBd;
+        radarBtn.style.color = state.frontRadarEnabled ? okCol : "#94A3B8";
 
         const rsBtn = $("btn-rs-toggle");
         rsBtn.textContent = state.rsEnabled ? "ВКЛ" : "ВЫКЛ";
@@ -1223,7 +1277,11 @@
         const fmtRpm = String(state.rpm).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
         $("s-rpm").textContent = fmtRpm;
         $("s-volt").textContent = state.rpm > 300 ? "14.0 В • Заряд" : "12.6 В • 89%";
-        $("s-gear").textContent = `${state.speed > 0 ? "D" : "P"} • ${state.speed}`;
+        const liveGear = state.gearOverride || (state.speed > 0 ? (state.speed >= 55 ? "D5" : state.speed >= 35 ? "D4" : "D2") : "P");
+        const liveInstVal = state.instOverride || (state.speed >= 3 ? (state.speed >= 55 ? "6.9" : state.speed >= 35 ? "8.4" : "11.4") : "1.0");
+        const liveInstUnit = state.instUnitOverride || (state.speed >= 3 ? "л/100" : "л/ч");
+        $("s-gear").textContent = `${liveGear} • ${state.speed}`;
+        $("s-cons").textContent = `${liveInstVal} ${liveInstUnit} • ср 9.3`;
         $("s-climate").textContent = state.powerOn ? `ВКЛ • ${state.driverTemp.toFixed(1)}°` : "ВЫКЛ";
 
         const wStatus = $("wifi-status-text");
@@ -1271,17 +1329,17 @@
           otaStatus.textContent = "Проверка latest.json на GitHub…";
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "found") {
-          otaBtn.textContent = "Скачать v2.1.0";
+          otaBtn.textContent = "Скачать v2.2.0";
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = "Доступна v2.1.0 — нажмите для загрузки";
+          otaStatus.textContent = "Доступна v2.2.0 — нажмите для загрузки";
           otaStatus.style.color = okCol;
         } else if (state.otaState === "dl") {
           otaBtn.textContent = `Загрузка ${state.otaPct}%`;
           otaStatus.classList.remove("hidden");
-          otaStatus.textContent = `Загрузка v2.1.0: ${state.otaPct}%…`;
+          otaStatus.textContent = `Загрузка v2.2.0: ${state.otaPct}%…`;
           otaStatus.style.color = "#94A3B8";
         } else if (state.otaState === "ok") {
-          otaBtn.textContent = "Установить v2.1.0";
+          otaBtn.textContent = "Установить v2.2.0";
           otaStatus.classList.remove("hidden");
           otaStatus.textContent = "SHA-256 OK — готов к установке поверх";
           otaStatus.style.color = okCol;
@@ -1406,6 +1464,77 @@
 
         $("sheet-telemetry").classList.toggle("hidden", !state.showTelemetry);
         $("sheet-telemetry").style.color = p.muted;
+        const gShow = state.gearOverride || (state.speed > 0 ? (state.speed >= 55 ? "D5" : state.speed >= 35 ? "D4" : "D2") : "P");
+        const iVal = state.instOverride || (state.speed >= 3 ? (state.speed >= 55 ? "6.9" : state.speed >= 35 ? "8.4" : "11.4") : "1.0");
+        const iUnit = state.instUnitOverride || (state.speed >= 3 ? "л/100" : "л/ч");
+        $("sheet-telemetry").innerHTML = `<span>КПП ${gShow}</span><span>•</span><span>АКБ 14.0 В</span><span>•</span><span>ОЖ 86°</span><span>•</span><span>Улица -1.5°C</span><span>•</span><span>Топливо 52%</span><span>•</span><span>${iVal} ${iUnit}</span>`;
+
+        // Mini-telemetry floating widget in AA left rail (v2.2.0)
+        const showMini = !isProbe && state.overlayEnabled && state.showMiniTelemetry;
+        $("mini-tel-widget").classList.toggle("hidden", !showMini);
+        $("mini-tel-widget").classList.toggle("flex", showMini);
+        $("aa-rail-apps").classList.toggle("mt-[74px]", showMini);
+        $("aa-rail-apps").classList.toggle("mt-0", !showMini);
+        if (showMini) {
+          for (const id of ["mini-gear-box", "mini-fuel-box"]) {
+            $(id).style.backgroundColor = p.surface;
+            $(id).style.borderColor = p.border;
+            $(id).style.opacity = op;
+          }
+          $("mini-gear-val").textContent = gShow;
+          $("mini-gear-val").style.color = (gShow.startsWith("D") || gShow.startsWith("S") || gShow.startsWith("M")) ? p.cool : (gShow === "R" ? p.heat : p.text);
+          $("mini-fuel-val").textContent = iVal;
+          $("mini-fuel-unit").textContent = iUnit;
+          $("mini-fuel-unit").style.color = p.muted;
+          const num = parseFloat(iVal);
+          $("mini-fuel-val").style.color = (iUnit === "л/ч" || (iUnit === "л/100" && num <= 8.0)) ? p.ok : ((iUnit === "л/100" && num >= 15.0) ? p.heat : p.text);
+        }
+
+        // Front parking radar popup (v2.1.4)
+        const showRadar = !isProbe && state.overlayEnabled && state.radarVisible;
+        $("front-radar-popup").classList.toggle("hidden", !showRadar);
+        if (showRadar) {
+          const rp = $("front-radar-popup");
+          rp.style.backgroundColor = p.surface;
+          rp.style.borderColor = p.border;
+          rp.style.opacity = op;
+          const zoneColor = (cm) => cm <= 35 ? "#EF4444" : (cm <= 60 ? "#F97316" : (cm <= 95 ? "#EAB308" : "#22C55E"));
+          const zoneCount = (cm) => cm > 249 || cm < 1 ? 0 : (cm <= 35 ? 4 : (cm <= 60 ? 3 : (cm <= 95 ? 2 : 1)));
+          const drawArcs = (gid, isLeft, cm) => {
+            const g = $(gid);
+            g.textContent = "";
+            const cnt = zoneCount(cm);
+            const col = zoneColor(cm);
+            const cx = isLeft ? 68 : 124;
+            const cy = 78;
+            for (let k = 0; k < 4; k++) {
+              const r = 14 + k * 9;
+              const on = k >= (4 - cnt);
+              const startDeg = isLeft ? 195 : -75;
+              const endDeg = isLeft ? 255 : -15;
+              const sr = startDeg * Math.PI / 180;
+              const er = endDeg * Math.PI / 180;
+              const x1 = cx + r * Math.cos(sr);
+              const y1 = cy + r * Math.sin(sr);
+              const x2 = cx + r * Math.cos(er);
+              const y2 = cy + r * Math.sin(er);
+              const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+              path.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+              path.setAttribute("fill", "none");
+              path.setAttribute("stroke", on ? col : "#334155");
+              path.setAttribute("stroke-width", "5.5");
+              path.setAttribute("stroke-linecap", "round");
+              path.setAttribute("opacity", on ? "0.95" : "0.35");
+              g.appendChild(path);
+            }
+          };
+          drawArcs("radar-arcs-fl", true, state.radarFL);
+          drawArcs("radar-arcs-fr", false, state.radarFR);
+          $("radar-fl-txt").textContent = state.radarFL <= 249 ? `${state.radarFL} см` : "—";
+          $("radar-fl-txt").setAttribute("fill", state.radarFL <= 249 ? zoneColor(state.radarFL) : "#64748B");
+          $("radar-fr-txt").textContent = state.radarFR <= 249 ? `${state.radarFR} см` : "—";
+          $("radar-fr-txt").setAttribute("fill", state.radarFR <= 249 ? zoneColor(state.radarFR) : "#64748B");
+        }
         document.querySelectorAll(".sep-line").forEach((el) => { el.style.backgroundColor = p.border; });
         document.querySelectorAll(".zone-hdr").forEach((el) => { el.style.color = p.muted; });
 
@@ -1577,6 +1706,23 @@
         render();
       });
       $("chk-telemetry").addEventListener("change", (e) => { state.showTelemetry = e.target.checked; render(); });
+      $("chk-mini-telemetry").addEventListener("change", (e) => { state.showMiniTelemetry = e.target.checked; render(); });
+      document.querySelectorAll(".sheet-style-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.sheetStyle = b.dataset.sheetStyle;
+          toast(`Стиль шторки: ${b.textContent}`);
+          renderProbe();
+        });
+      });
+      $("btn-radar-toggle").addEventListener("click", () => {
+        state.frontRadarEnabled = !state.frontRadarEnabled;
+        toast(state.frontRadarEnabled ? "Передний парктроник: ВКЛ" : "Передний парктроник: ВЫКЛ");
+        renderProbe();
+      });
+      $("front-radar-popup").addEventListener("click", () => {
+        state.radarVisible = false;
+        render();
+      });
       $("chk-autostart").addEventListener("change", (e) => {
         state.autoStart = e.target.checked;
         toast(state.autoStart ? "Автозапуск при старте ГУ включён" : "Автозапуск при старте ГУ выключен");
@@ -1610,32 +1756,6 @@
           state.rsDelay = Number(b.dataset.rsDelay);
           renderProbe();
         });
-      });
-      $("btn-rs-test-winter").addEventListener("click", () => {
-        state.fdefOn = true;
-        state.wind = 1;
-        state.rdefOn = true;
-        state.heat = { FL: 3, FR: 3 };
-        state.driverTemp = 23.0;
-        state.passTemp = 23.0;
-        state.rsModalSeason = "winter";
-        state.rsModalState = "done";
-        toast("Пресет «Зима» применён: лобовое + скорость 1, зад+зеркала, сиденья 3/3");
-        render();
-      });
-      $("btn-rs-test-summer").addEventListener("click", () => {
-        state.fdefOn = false;
-        state.rdefOn = false;
-        state.heat = { FL: 0, FR: 0 };
-        state.acOn = true;
-        state.windModeIdx = 1;
-        state.wind = 1;
-        state.driverTemp = 21.0;
-        state.passTemp = 21.0;
-        state.rsModalSeason = "summer";
-        state.rsModalState = "done";
-        toast("Пресет «Лето» применён: A/C ВКЛ, стекло+ноги, скорость 1, подогревы ВЫКЛ");
-        render();
       });
       $("probe-light-card").addEventListener("click", () => {
         const dayTheme = state.dayStyle === "light" ? "light" : "day";
@@ -1956,6 +2076,14 @@
         if (qp.has("rsstate")) state.rsModalState = qp.get("rsstate");
         if (qp.has("rsseason")) state.rsModalSeason = qp.get("rsseason");
         if (qp.has("rsdelay")) state.rsDelay = Number(qp.get("rsdelay"));
+        if (qp.has("mini")) state.showMiniTelemetry = qp.get("mini") === "1";
+        if (qp.has("gear")) state.gearOverride = qp.get("gear");
+        if (qp.has("inst")) state.instOverride = qp.get("inst");
+        if (qp.has("instu")) state.instUnitOverride = qp.get("instu");
+        if (qp.has("radar")) state.radarVisible = qp.get("radar") === "1";
+        if (qp.has("rfl")) state.radarFL = Number(qp.get("rfl"));
+        if (qp.has("rfr")) state.radarFR = Number(qp.get("rfr"));
+        if (qp.has("style")) state.sheetStyle = qp.get("style");
         const badgeTxt = qp.get("badge");
         if (badgeTxt) {
           $("capture-badge-text").textContent = badgeTxt;

@@ -1,10 +1,10 @@
-# GS8 Климат-панель v2.1.0
+# GS8 Климат-панель v2.2.0
 
-Компактная нативная панель управления климатом, подогревами и базовой телеметрией **прямо поверх Android Auto** для **GAC GS8 II (комплектация GL 2024)**.
+Компактная нативная панель управления климатом, подогревами, живой телеметрией и передним парктроником **прямо поверх Android Auto** для **GAC GS8 II (комплектация GL 2024)**.
 
-Больше не нужно выходить из навигатора в штатное приложение GAC, чтобы включить подогрев сидений, обогрев лобового стекла, поменять температуру или переключить поток воздуха.
+Больше не нужно выходить из навигатора в штатное приложение GAC, чтобы включить подогрев сидений, обогрев лобового стекла, поменять температуру, увидеть текущую передачу `D1–D8`, мгновенный расход топлива или расстояние до препятствия спереди.
 
-> **Скачать APK (v2.1.0, Android 9 / API 28):** [`apk/gs8-climate-bar-v2.1.0-release.apk`](apk/gs8-climate-bar-v2.1.0-release.apk)  
+> **Скачать APK (v2.2.0, Android 9 / API 28):** [`apk/gs8-climate-bar-v2.2.0-release.apk`](apk/gs8-climate-bar-v2.2.0-release.apk)  
 > **Подробная инструкция установки на ГУ (с фото):** [`INSTALL.md`](INSTALL.md)  
 > **Интерактивное демо в браузере:** [`docs/demo.html`](docs/demo.html) (скачайте и откройте локально в любом браузере)
 
@@ -16,14 +16,16 @@
 ## Превью экранов и анимаций
 
 <p align="center">
-  <img src="docs/img/render-showcase.gif" alt="GS8 Климат-панель v2.1.0 — превью всех экранов и анимаций" width="820" />
+  <img src="docs/img/render-showcase.gif" alt="GS8 Климат-панель v2.2.0 — превью всех экранов и анимаций" width="820" />
 </p>
 
-| Тёмная тема поверх Android Auto | Светлая дневная тема |
+| Мини-виджет КПП/расхода и передний парктроник поверх AA | 4 дополнительных стиля шторки (Док, Кокпит, Крыло, HUD) |
 | --- | --- |
+| ![Мини-виджет КПП/расхода и передний парктроник поверх AA](docs/img/render-aa-radar-widget.png) | ![4 дополнительных стиля шторки](docs/img/render-styles.png) |
+| **Тёмная тема поверх Android Auto** | **Светлая дневная тема** |
 | ![Тёмная тема поверх Android Auto](docs/img/render-sheet-dark.png) | ![Светлая дневная тема](docs/img/render-sheet-light.png) |
-| **Ночной режим (по фарам)** | **Настройки, 12 датчиков CAN, Автозапуск, Дворники / ESP, Wi-Fi и OTA** |
-| ![Ночной режим по фарам](docs/img/render-sheet-night.png) | ![Настройки, 12 датчиков CAN, Автозапуск, Дворники / ESP, Wi-Fi и OTA](docs/img/render-settings.png) |
+| **Ночной режим (по фарам)** | **Настройки v2.2.0: 5 стилей, TPMS (кПа), парктроник, автозапуск, Wi-Fi и OTA** |
+| ![Ночной режим по фарам](docs/img/render-sheet-night.png) | ![Настройки v2.2.0](docs/img/render-settings.png) |
 
 <p align="center">
   <strong>Автозапуск с ключа (Зима ≤ +3°C / Лето ≥ +4°C, задержка 30 с)</strong><br />
@@ -59,10 +61,19 @@
   - В настройках добавлена кнопка **«Проверить обновления»** — в фоне в сеть не ходит, скачивает манифест `latest.json` с GitHub, проверяет `SHA-256` и запускает штатный установщик Android 9 поверх текущей версии (без ноутбука и без ADB).
 - **Управление Wi-Fi в настройках (`v1.7.0` / фикс `v1.8.0`):**
   - В карточке **Wi-Fi** можно включать/выключать Wi-Fi, подключаться к сохранённым сетям (iPhone, Samsung и др.) в 1 тап и переходить к «Все сети». В `v1.8.0` кнопка **`Включить`** автоматически пытается погасить хотспот AA и, если прошивка ГУ блокирует переключение, сразу открывает системный экран Wi-Fi; при выключении Wi-Fi пытается поднять хотспот AA обратно.
-- **Новое в `v2.1.0` — Авто-радар передних парктроников + TPMS:**
-  - Всплывающий **радар переднего бампера** поверх Android Auto (`FL=sig 136`, `FR=sig 135`, реальные см): сам появляется на малой скорости (не `P` и не `R`) при препятствии `< 150 см`, рисует 4 цветные дуги (`зелёный → жёлтый → оранжевый → красный`) и точное расстояние в сантиметрах, исчезает сам или по 1 тапу; в настройках есть переключатель и кнопка **`Тест`**.
-  - **Полоса TPMS** в настройках: давление (`бар`) и температура (`°C`) всех 4 колёс (`CAN 0x33a`, подсветка низкого давления `< 2.10` / `< 1.85 бар`).
-  - Обновлённая **«Проба CAN»**: добавлен трекинг `SEEN` для `185 / 892 / 896` (и отдельно в движении `> 5 км/ч`) плюс калибровка счётчика топлива `Δs1539 / Δкм`.
+- **Новое в `v2.2.0` — Мини-виджет КПП + мгновенный расход поверх Android Auto:**
+  - Отдельный перетаскиваемый виджет из 2 компактных плиток (по умолчанию встаёт прямо под часами в левой колонке Android Auto): сверху текущая передача **`D1–D8` / `P` / `R` / `N` / `S` / `M`**, снизу — **только мгновенный расход** (`л/ч` на месте, `л/100` в движении).
+  - Обновление каждые `0.8 с` при заведённом моторе, цветовая индикация (`≤ 8.0` / холостой — зелёный, `≥ 15.0` — оранжевый), переключатель **«Виджет КПП и расхода на экране»** в настройках, сброс позиции вместе с иконкой климата. Привычная плавающая иконка вентилятора не затронута.
+- **Живая передача 8AT (`D1–D8`) и настоящий мгновенный расход (`v2.1.1` / `v2.1.2`):**
+  - Реальная текущая передача из `CAN 0x338` (`sig=892`, строго при селекторе `D/S/M`) отображается во всех 5 стилях шторки и настройках.
+  - Честный мгновенный расход топлива из 16-битного счётчика впрыска `CAN 0x336` (`sig=914`, `1 мкл/тик`): `~1.0 л/ч` на холостых, `л/100` в движении и быстрый спад до `0.0 л/100` при торможении двигателем.
+- **Передний парктроник в режиме «После R + датчик» (`v2.1.0` → `v2.1.4`):**
+  - Всплывающий **радар переднего бампера** поверх Android Auto (`FL=sig 136`, `FR=sig 135`, реальные см): как в VAG/BMW, при переключении с **`R` на `D/S/M`** окно **сразу** появляется ещё до первого писка и работает до `15 км/ч` (до 45 с), а в обычной езде всплывает только при обнаружении препятствия `< 250 см`. Ускоренный опрос `200–250 мс`, 4 цветные дуги (`зелёный → жёлтый → оранжевый → красный`), мгновенное скрытие в `P`/`R` или по 1 тапу.
+- **Давление и температура шин TPMS в `кПа` (`v2.1.1`):**
+  - Сетка **2×2 по осям** (`Пер Л / Пер П / Зад Л / Зад П`) в привычных целых **кПа** (как на родной приборке GS8) + `°C` внутри шин и подсветка низкого давления (`< 210` жёлтый, `< 185` красный).
+- **Уборка интерфейса и защита автозапуска (`v2.1.3` / `v2.1.4`):**
+  - Убраны случайные кнопки `Тест` (Зима / Лето / парктроник) и лишняя полоска «Подогревы» в настройках, заголовок карточки сокращён до **«Расход»**.
+  - Усилена защита автозапуска с ключа: отмена отсчёта и подавление на 2 минуты при любом касании экрана/шторки или нажатии на педаль газа (`> 2%`).
 - **«Проба CAN» (`v2.0.1`):** кнопка в заголовке датчиков открывает живой просмотр `0x338` (передачи `1..8`), `0x347/0x343` (передние и задние парктроники), `0x352/0x336` (мгновенный расход `s1541` и счётчик `s1539`) и `0x33a` (TPMS давление/температура) с записью пиков за поездку.
 - **5 стилей шторки на выбор в настройках (`v2.0.0`, свободная иконка без изменений):**
   - В разделе **«Стиль шторки»** можно переключаться на лету между 5 вариантами оформления (все поддерживают темы **По фарам / День / Ночь** и светлый дневной стиль):
@@ -84,7 +95,7 @@
   - **Быстрые функции авто** вместо диагностического блока справа: **«Дворники: Сервис»** (`CarSettingsManager`) и **«ESP: ВКЛ/ВЫКЛ»** (`CarDriveManager`, `TCS_OFF_VDC_OFF ↔ ESP_ON`).
   - **Умная карточка «АКБ»:** при заглушенном моторе показывает напряжение + расчётный `%` заряда покоя, при заведённом — статус зарядки (`Заряд` / `Норма` / `Низк.` / `Разряд`) и учитывает штатное предупреждение `LowBatteryWarning`.
 - **Лёгкий вес:**
-  - Без AndroidX и Material, размер APK — **~265 КБ** (релизная сборка с R8-оптимизацией и цифровой подписью).
+  - Без AndroidX и Material, размер APK — **~295 КБ** (релизная сборка с R8-оптимизацией и цифровой подписью).
 
 ---
 
@@ -94,17 +105,17 @@
 
 ### Вариант 1: Через ADB (с Windows-ноутбука)
 ```powershell
-adb install -r gs8-climate-bar-v2.1.0-release.apk
+adb install -r gs8-climate-bar-v2.2.0-release.apk
 ```
 > **Если ранее стояла тестовая (debug) версия `v1.1–v1.3`:** из-за перехода на постоянный Release-ключ нужно один раз выполнить:
 > ```powershell
 > adb uninstall com.gs8tools.climate
-> adb install -r gs8-climate-bar-v2.1.0-release.apk
+> adb install -r gs8-climate-bar-v2.2.0-release.apk
 > ```
 > Дальнейшие релизы (`v1.5+`) будут обновляться поверх без удаления.
 
 ### Вариант 2: С флешки / через файловый менеджер на ГУ
-1. Скопируйте [`gs8-climate-bar-v2.1.0-release.apk`](apk/gs8-climate-bar-v2.1.0-release.apk) на флешку или скачайте прямо на ГУ.
+1. Скопируйте [`gs8-climate-bar-v2.2.0-release.apk`](apk/gs8-climate-bar-v2.2.0-release.apk) на флешку или скачайте прямо на ГУ.
 2. При необходимости удалите старую debug-версию (`v1.1–v1.3`).
 3. Установите APK обычным способом (`/system` не изменяется).
 
@@ -127,4 +138,4 @@ adb install -r gs8-climate-bar-v2.1.0-release.apk
 
 ## English Summary
 
-**GS8 Climate Panel v2.1.0** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units featuring **5 selectable expanded-sheet designs** (Classic, Bottom Dock, Cockpit Glass with interactive cabin silhouette, Left Driver Blade, Sport Telemetry HUD) while keeping the free-floating draggable icon unchanged. Provides instant access to front/rear climate, heated seats, windshield/rear+mirrors defrosters, quick car toggles (Wiper Service Mode via `CarSettingsManager`, ESP ON/OFF via `CarDriveManager`), opt-in **Key-fob Remote Start presets** (30s alternator delay; **Winter `≤ +3°C`**: windshield defroster at fan speed `1`, rear+mirrors, both front seats; **Summer `≥ +4°C`**: `A/C ON`, windshield+foot, fan speed `1`, all heaters OFF), smart 12V battery status (`getBatteryVoltage` + `getLowBatteryWarningLevel`), and 12 live CAN telemetry sensors (coolant temp, voltage, RPM, gear/speed, drive mode, ambient temp, fuel %, trip + avg consumption, odometer, current trip distance from `sig=1548`; 1s live refresh) directly over **Android Auto** — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`) via `CarLightManager`. Includes Dark, Light, and auto-dimmed Night themes, enlarged `+2 sp` fonts, smooth 60 FPS animations immune to `ro.aosp.animation=0`, Wi-Fi OTA updater, and zero external dependencies. This public repository distributes the signed, R8-obfuscated release APK and an interactive browser mockup (`docs/demo.html`). **Disclaimer:** Provided strictly "AS IS" without warranty of any kind; the author assumes zero liability for any damages, malfunctions, or consequences — install and use entirely at your own risk.
+**GS8 Climate Panel v2.2.0** is a lightweight native Android 9 (API 28) overlay app for **GAC GS8 II (GL 2024)** head units featuring **5 selectable expanded-sheet designs** (Classic, Bottom Dock, Cockpit Glass with interactive cabin silhouette, Left Driver Blade, Sport Telemetry HUD), a **draggable Gear (`D1–D8`) + Instant Fuel (`L/h` / `L/100 km`) mini-widget** sized for the Android Auto left sidebar, and a **VAG/BMW-style post-reverse Front Parking Radar overlay** (`FL/FR` in cm from `CAN 0x347`, auto-opens on `R → D` below 15 km/h or on obstacles `< 250 cm`). Also delivers live 8AT actual gear (`CAN 0x338 sig=892`), calibrated instant fuel consumption (`CAN 0x336 sig=914`, 1 µL/tick), TPMS in integer **kPa** (`2×2` axle grid `FL/FR/RL/RR` + °C), quick car toggles (Wiper Service Mode via `CarSettingsManager`, ESP ON/OFF via `CarDriveManager`), opt-in **Key-fob Remote Start presets** with door, gear, gas-pedal, and UI-presence safety guards, smart 12V battery status, and 12 live CAN telemetry sensors — zero root and zero OBD adapter required. Day/Night auto-switch follows factory position lamps (`sig=262`) and low-beam headlights (`sig=209`). Includes Dark, Light, and auto-dimmed Night themes, smooth 60 FPS animations immune to `ro.aosp.animation=0`, Wi-Fi OTA updater, and zero external dependencies (~295 KB signed, R8-obfuscated APK). **Disclaimer:** Provided strictly "AS IS" without warranty of any kind; the author assumes zero liability for any damages, malfunctions, or consequences — install and use entirely at your own risk.
