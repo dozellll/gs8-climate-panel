@@ -1,7 +1,7 @@
 {
-  "versionCode": 26,
-  "versionName": "2.1.2",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.2-release.apk",
-  "sha256": "589ffae3f77390b57dd5fb9b23e7cd618f0e7a2a949bc09c6b7aba8836dd7fe0",
-  "notes": "Настоящий мгновенный расход топлива (л/ч на месте, л/100 км в движении) по счётчику впрыска s914 (0x336) во всех 5 стилях шторки и настройках, сверка ср(914) в пробе CAN"
+  "versionCode": 27,
+  "versionName": "2.1.3",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.3-release.apk",
+  "sha256": "45a928cb44d641c5259e7b65bb8238496d53b5173230147d9f2463a6eb8ae505",
+  "notes": "Убраны кнопки «Тест» (Зима / Лето / парктроник), усилена защита автозапуска от ложного срабатывания (отмена при нажатии на газ или касании интерфейса/настроек)"
 }
