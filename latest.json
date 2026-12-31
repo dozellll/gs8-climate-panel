@@ -1,7 +1,7 @@
 {
-  "versionCode": 28,
-  "versionName": "2.1.4",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.4-release.apk",
-  "sha256": "4b6948ff6ede4fc5ce20553d8dee0b7d02064573fdea0d99513f7027ce122343",
-  "notes": "Передний парктроник в режиме «После R + датчик» (всплывает сразу после задней до 15 км/ч + ускоренный опрос 200 мс), убрана лишняя полоска «Подогревы», заголовок карточки сокращён до «Расход»"
+  "versionCode": 29,
+  "versionName": "2.2.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.0-release.apk",
+  "sha256": "f09a96dde4a9c88c0ee938e40e574fdffc9651a3cf3b5f8033af7e64dea8432d",
+  "notes": "Отдельный перетаскиваемый мини-виджет поверх Android Auto (текущая передача D1–D8 и мгновенный расход л/ч или л/100) с выключателем в настройках и обновлением каждые 0.8 с"
 }
