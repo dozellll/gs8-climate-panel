@@ -1,7 +1,7 @@
 {
-  "versionCode": 22,
-  "versionName": "2.0.0",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.0.0-release.apk",
-  "sha256": "57ef1a7b2aee22fcaa51f17ac4a60784269f9c9e9109db85cb370a25fb001e16",
-  "notes": "5 стилей шторки на выбор в настройках (Классика, Нижний док, Кокпит с силуэтом салона, Левое крыло, Спорт HUD); свободная иконка без изменений"
+  "versionCode": 23,
+  "versionName": "2.0.1",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.0.1-release.apk",
+  "sha256": "799e32c572f3c9da83aae5e4347105bb17bb70df9489955d5a421e54f3144d10",
+  "notes": "Добавлено окно «Проба CAN» (живой просмотр передач 0x338, передних парктроников 0x347, мгновенного расхода 0x352 и TPMS) с записью пиков"
 }
