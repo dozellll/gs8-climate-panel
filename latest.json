@@ -1,7 +1,7 @@
 {
-  "versionCode": 27,
-  "versionName": "2.1.3",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.3-release.apk",
-  "sha256": "45a928cb44d641c5259e7b65bb8238496d53b5173230147d9f2463a6eb8ae505",
-  "notes": "Убраны кнопки «Тест» (Зима / Лето / парктроник), усилена защита автозапуска от ложного срабатывания (отмена при нажатии на газ или касании интерфейса/настроек)"
+  "versionCode": 28,
+  "versionName": "2.1.4",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.1.4-release.apk",
+  "sha256": "4b6948ff6ede4fc5ce20553d8dee0b7d02064573fdea0d99513f7027ce122343",
+  "notes": "Передний парктроник в режиме «После R + датчик» (всплывает сразу после задней до 15 км/ч + ускоренный опрос 200 мс), убрана лишняя полоска «Подогревы», заголовок карточки сокращён до «Расход»"
 }
