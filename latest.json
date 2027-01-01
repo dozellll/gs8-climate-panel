@@ -1,7 +1,7 @@
 {
-  "versionCode": 34,
-  "versionName": "2.2.5",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.5-release.apk",
-  "sha256": "ef916376861749f769142e181b7bba3135b85dfe2c43155b0432814d790a98df",
-  "notes": "Автозапуск с ключа теперь отличает настоящую охрану (CAN 0x318, s1278=0, F0=1601) от заводки в салоне с закрытым ЦЗ (F0=1E01); добавлена защита от срабатывания сразу после OTA-обновления или ручного перезапуска панели на заведённом моторе"
+  "versionCode": 35,
+  "versionName": "2.3.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.3.0-release.apk",
+  "sha256": "2d385469f83162348215709d4d84164520d49d9990f6d04e6f5f9168d2bdfaae",
+  "notes": "Добавлен Bluetooth-компаньон (RFCOMM/SPP, строго без Wi-Fi): связь только со спаренным телефоном, проверка телеметрии, выгрузка диагностических логов и приём обновлений APK с проверкой SHA-256"
 }
