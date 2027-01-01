@@ -1,7 +1,7 @@
 {
-  "versionCode": 33,
-  "versionName": "2.2.4",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.4-release.apk",
-  "sha256": "a9e7a0ceee4d6d4742cae092fd22d98806629a5259164b205ff4ab5f1059c494",
-  "notes": "Автозапуск с ключа теперь работает по живому замку ЦЗ (CAN 0x318, s1276/s1277): при открытых замках (заводка из салона) не включается, а начавшийся автозапуск с ключа открытием дверей/замка не отменяется; исправлено залипание блокировки экрана после глушения"
+  "versionCode": 34,
+  "versionName": "2.2.5",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.5-release.apk",
+  "sha256": "ef916376861749f769142e181b7bba3135b85dfe2c43155b0432814d790a98df",
+  "notes": "Автозапуск с ключа теперь отличает настоящую охрану (CAN 0x318, s1278=0, F0=1601) от заводки в салоне с закрытым ЦЗ (F0=1E01); добавлена защита от срабатывания сразу после OTA-обновления или ручного перезапуска панели на заведённом моторе"
 }
