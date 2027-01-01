@@ -1,7 +1,7 @@
 {
-  "versionCode": 31,
-  "versionName": "2.2.2",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.2-release.apk",
-  "sha256": "5625daa2bf5490a77be6e8bb9afe1c21a1e8f6eb61f9744e14bd5d7b65baa86a",
-  "notes": "Защита автозапуска с ключа от ложного срабатывания при обычной посадке: добавлена отмена/блокировка по педали тормоза (сигнал стоп-сигнала) и открытию любых дверей/капота/багажника; снимок датчиков запуска теперь всегда виден в окне настроек автозапуска"
+  "versionCode": 32,
+  "versionName": "2.2.3",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.3-release.apk",
+  "sha256": "01db71036c7dc933fef4d3edbc6aa92448acee19fef6913eb125e7fc0911a8cb",
+  "notes": "Хотфикс автозапуска с ключа: оставлена отмена по водительской двери, педали тормоза (сигнал стоп-сигнала), педали газа, КПП и экрану; снимок датчиков запуска всегда виден в настройках"
 }
