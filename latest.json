@@ -1,7 +1,7 @@
 {
-  "versionCode": 32,
-  "versionName": "2.2.3",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.3-release.apk",
-  "sha256": "01db71036c7dc933fef4d3edbc6aa92448acee19fef6913eb125e7fc0911a8cb",
-  "notes": "Хотфикс автозапуска с ключа: оставлена отмена по водительской двери, педали тормоза (сигнал стоп-сигнала), педали газа, КПП и экрану; снимок датчиков запуска всегда виден в настройках"
+  "versionCode": 33,
+  "versionName": "2.2.4",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.2.4-release.apk",
+  "sha256": "a9e7a0ceee4d6d4742cae092fd22d98806629a5259164b205ff4ab5f1059c494",
+  "notes": "Автозапуск с ключа теперь работает по живому замку ЦЗ (CAN 0x318, s1276/s1277): при открытых замках (заводка из салона) не включается, а начавшийся автозапуск с ключа открытием дверей/замка не отменяется; исправлено залипание блокировки экрана после глушения"
 }
