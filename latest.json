@@ -1,7 +1,7 @@
 {
-  "versionCode": 36,
-  "versionName": "2.3.1",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.3.1-release.apk",
-  "sha256": "e033ffca9eb967b96a74e7215036215c6ddeed33bb9f3fa67f3748260a36f1af",
-  "notes": "Снимок комплектации по Bluetooth (read-only скан CarConfig/HostConfig/менеджеров и сырых CAN-датчиков без VIN и личных данных) для адаптации под другие комплектации + фикс имени временного APK при приёме по BT"
+  "versionCode": 37,
+  "versionName": "2.4.0",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.4.0-release.apk",
+  "sha256": "f4814f26f8986d7f3621641be11cabb717f3659b07d6d9c8acc5566da1c3fb5d",
+  "notes": "Расширенный Bluetooth-компаньон (без Wi-Fi): живое состояние авто и TPMS (GET_STATE), автозапись поездок ≥ 0.3 км (GET_TRIPS), удалённая настройка стилей/тем/автозапуска (GET/SET_CONFIG) и поток телеметрии в CSV 2 Гц (STREAM_CSV)"
 }
