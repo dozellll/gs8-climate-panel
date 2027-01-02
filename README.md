@@ -5,7 +5,7 @@
 Больше не нужно выходить из навигатора в штатное приложение GAC, чтобы включить подогрев сидений, обогрев лобового стекла, поменять температуру, увидеть текущую передачу `D1–D8`, мгновенный расход топлива или расстояние до препятствия спереди.
 
 > **Скачать APK для ГУ (v2.4.0, Android 9 / API 28):** [`apk/gs8-climate-bar-v2.4.0-release.apk`](apk/gs8-climate-bar-v2.4.0-release.apk)  
-> **Скачать GS8 Компаньон для телефона (v0.2.0, Android, 76 КБ, строго BT):** [`apk/gs8-companion-v0.2.0-release.apk`](apk/gs8-companion-v0.2.0-release.apk)  
+> **Скачать GS8 Компаньон для телефона (v0.2.1, Android, 76 КБ, строго BT):** [`apk/gs8-companion-v0.2.1-release.apk`](apk/gs8-companion-v0.2.1-release.apk)  
 > **Подробная инструкция установки на ГУ (с фото):** [`INSTALL.md`](INSTALL.md)  
 > **Интерактивное демо в браузере:** [`docs/demo.html`](docs/demo.html) (скачайте и откройте локально в любом браузере)
 
@@ -29,8 +29,8 @@
 | ![Ночной режим по фарам](docs/img/render-sheet-night.png) | ![Настройки v2.2.0](docs/img/render-settings.png) |
 
 <p align="center">
-  <strong>GS8 Компаньон v0.2.0 для Android-смартфона (76 КБ, строго Bluetooth RFCOMM — без Wi-Fi)</strong><br />
-  <img src="docs/img/render-companion.png" alt="GS8 Компаньон v0.2.0 — вкладки Авто, Поездки, Настройки, Сервис" width="820" />
+  <strong>GS8 Компаньон v0.2.1 для Android-смартфона (76 КБ, строго Bluetooth RFCOMM — без Wi-Fi)</strong><br />
+  <img src="docs/img/render-companion.png" alt="GS8 Компаньон v0.2.1 — вкладки Авто, Поездки, Настройки, Сервис" width="820" />
 </p>
 <p align="center">
   <em>4 вкладки: <strong>Авто</strong> (кэш парковки, TPMS, живой CSV-логгер 2 Гц), <strong>Поездки</strong> (история и CSV), <strong>Настройки</strong> (стили, темы, автозапуск) и <strong>Сервис</strong> (обновления ГУ по BT с SHA-256, логи и «Снимок комплектации» без VIN и личных данных). На ГУ нужна только первая установка — дальше всё с телефона.</em>
