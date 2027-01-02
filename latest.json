@@ -1,7 +1,7 @@
 {
-  "versionCode": 38,
-  "versionName": "2.4.1",
-  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.4.1-release.apk",
-  "sha256": "8ef106b59d8dd29f795c64e601599c1d0ef555a8a99c44eb4b1e2e2622444f2f",
-  "notes": "Фирменный значок приложения (хромированная эмблема G + GS8) с поддержкой адаптивных иконок Android"
+  "versionCode": 39,
+  "versionName": "2.4.2",
+  "apkUrl": "https://raw.githubusercontent.com/dozellll/gs8-climate-panel/main/apk/gs8-climate-bar-v2.4.2-release.apk",
+  "sha256": "70085bffd62174d63edd5d30b435797208c7039021c6bdfa96f77b3bea07e90b",
+  "notes": "Исправлен порядок датчиков давления и температуры шин TPMS (CAN 0x33a) по реальной приборке GS8"
 }
